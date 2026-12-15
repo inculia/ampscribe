@@ -1,0 +1,67 @@
+# v1.0.0 のようなタグを push すると、Windows 用 VST3 をビルドして「下書き」のリリースを作ります。
+# リリース本体は手動で公開するまで見えませんが、公開リポジトリでは push したタグと
+# Actions の実行ログは外から見えます。タグは公開できる状態になってから付けてください。
+# 手順の詳細は docs/release.md にあります。
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    # ビルドは読み取り権限だけで行う
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check that the tag is on main
+        run: |
+          git fetch --no-tags origin main
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # package.sh が検査・ビルド・ZIP 作成まで行い、タグと本体の版が違えば止まる
+      - name: Package
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: sh ./package.sh
+      - name: Verify checksum
+        working-directory: dist/release
+        run: sha256sum -c ./*.zip.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release
+          path: |
+            dist/release/*.zip
+            dist/release/*.zip.sha256
+          if-no-files-found: error
+
+  draft:
+    # 書き込み権限はリリースの下書きを作るこのジョブだけに渡す
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: release
+          path: out
+      - name: Create draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          notes="docs/release-notes/${TAG}.md"
+          test -f "$notes"
+          gh release create "$TAG" out/*.zip out/*.zip.sha256 \
+            --draft --verify-tag --title "AmpScribe ${TAG#v}" --notes-file "$notes"
