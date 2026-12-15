@@ -29,6 +29,7 @@ sh ./build.sh
 
 [prepare.py](prepare.py) が DPF、Pugl、PlutoVG の固定版 ZIP を取得し、SHA-256 と展開先を検証して `src/build/deps` に展開します。VST3 のバス交渉、パラメーター、状態復元、エディターなどに対する調整もこのスクリプトに集約しています。適用箇所を見つけられない場合は停止します。dr_libs とサブセット済みフォントはソースに含まれます。
 
+- 画面は PlutoVG で CPU 描画し、Windows の `StretchDIBits` で表示します。Pugl の Win32 スタブはウィンドウとデバイスコンテキストだけを作るよう調整し、OpenGL 対応のピクセル形式を要求しません。仮想画面でテストするときは、検証ツールの終了コードに加え、エディターの実表示と Pugl の初期化エラーの有無も確かめます。
 - ローカルの ZIP を使う場合は `ARCHIVE_CACHE=/path/to/cache sh ./build.sh` を実行します。ファイル名は `DPF-main.zip`、`puglm.zip`、`plutovg-main.zip` です。[固定版とハッシュ](prepare.py) を一致させてください。
 - `ZIG` でコンパイラー、`ZIG_GLOBAL_CACHE_DIR` でキャッシュを指定できます。既定は上記のローカルインストール、続いて PATH 上の `zig` です。
 - [Makefile](Makefile) は `SOURCE_DATE_EPOCH` の既定値をこの版の基準日 2026-12-15 00:00 UTC に固定します。別の値を使う場合は新規ビルドの開始時に設定してください。これにより PE のタイムスタンプによる差を避けられます。

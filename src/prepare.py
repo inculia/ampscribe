@@ -25,6 +25,18 @@ def install(repo,version,checksum,directory,cache):
 install('DISTRHO/DPF','4238e1c7f0351bbe488d79f0899c540543ac7583','06ebc9c9a774d622167652f0b562d0f88a52eff846db4e5e6f3b5aaeb662c5c9','DPF','DPF-main.zip')
 install('DISTRHO/pugl','5e2621d714ddf1cb0f86e852f8ba5dffe04aa3a3','91d69835328a3794450bf01584ea544bbc22546f91b8d08ebaaebebc722609cf','DPF/dgl/src/pugl-upstream','puglm.zip')
 install('sammycage/plutovg','557a81886f082cd57532cab0a9880e8393ecf52c','00fa52ca8523391336bcfefdadcaa3a2feb4f39af71c912f31a466d2a72bce12','plutovg','plutovg-main.zip')
+# Our Win32 stub presents PlutoVG pixels with StretchDIBits. The shared
+# Pugl pixel-format path requests PFD_SUPPORT_OPENGL even for this backend.
+# Keep the standard HWND and DC, but leave the pixel format to the host.
+stub=root/'DPF/dgl/src/pugl-upstream/src/win_stub.c'
+text=stub.read_text()
+before='return puglWinConfigure(view);'
+after='return puglWinCreateWindow(view, "Pugl", &view->impl->hwnd, &view->impl->hdc);'
+if text.count(before)==1 and after not in text:
+ stub.write_text(text.replace(before,after))
+elif text.count(after)!=1 or before in text:
+ raise RuntimeError('Check the Win32 Pugl software backend')
+
 # The side voice and speaker filters keep ringing after an abrupt stop.
 # The parameter output queue is optional in VST3.
 p=root/'DPF/distrho/src/DistrhoPluginVST3.cpp'

@@ -37,3 +37,4 @@ $(B)/Fonts.h: embed.py $(wildcard fonts/*.ttf) | $(B)
 	$(ZIG) c++ $(BASE) -shared -s $(filter %.o,$^) -o $(B)/AmpScribe.dll -luser32 -lgdi32 -lshell32 -lole32 -lcomdlg32 -lshlwapi -ldwmapi -luuid -lcomctl32
 	cp $(B)/AmpScribe.dll $@
 $(B)/DistrhoPluginMain.o: $(D)/src/DistrhoPluginVST3.cpp
+$(B)/pugl.o: $(G)/src/pugl-upstream/src/win_stub.c
