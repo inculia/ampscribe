@@ -44,6 +44,6 @@ python3 compare.py test "$raw/test.csv" ampscribe="$lib"
 python3 drop.py test "$raw/test.csv" "$raw/drop-test.csv"
 python3 bench.py "$raw/performance.csv" "$out/perf" "$module"
 python3 space.py
-python3 figures.py
 python3 summary.py
+python3 figures.py
 printf 'Measurements written to %s\n' "$out"

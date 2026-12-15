@@ -65,7 +65,7 @@ python3 lab/noise.py build/basic/ampscribe.so build/basic/noise.csv
 
 - `raw/accuracy-dev.txt`、`raw/accuracy-test.txt` は製品と同じ C++ 側での回路推定とつまみの平均絶対誤差です。
 - `raw/test.csv` は 102 組 × 2 条件 × 2 段階で408行です。`raw/drop-test.csv` は Prism OD、Iron Pulse、Fuzz Bloom が選ばれたケースを1回路ずつ、または3回路まとめて候補から外し、代替回路で回帰と補正を再計算します。`masked` は元々ほかの回路が選ばれた組を含めた全体平均です。分類器と学習データは共通です。
-- `space.py` は回路の特性を標準化して主成分分析と近傍比較を行います。`figures.py` は音色空間、周波数、ノイズ、倍音、入力レベルの図を生成します。`TT_RESULTS` に出力ディレクトリを指定すれば既存の測定から再生成できます。
+- `space.py` は回路の特性を標準化して主成分分析と近傍比較を行います。`figures.py` は音色空間、周波数、ノイズ、倍音、入力レベル、再現誤差、負荷の図を生成します。先に `summary.py` で検査と集計を済ませます。`TT_RESULTS` に出力ディレクトリを指定すれば既存の測定から再生成できます。
 - `raw/performance.csv` ではネイティブ処理の経過時間、CPU 時間、Linux プロセスの最大常駐メモリを区別します。`summary.py` はキーの重複、比較ペアと件数を検査し、誤差と速度を集計します。結果を比較するときは機材、コンパイラー、CPU の割り当て、同時実行の有無を記録してください。
 - `raw/gaps.csv`、`raw/swap.csv`、`raw/shortlist.csv` は開発データの診断です。回路ごとの推定正解率と最終レンダーの近さは別々に見ます。各奏者や設定を共有するので、行数を独立した被験者数として扱えません。
 

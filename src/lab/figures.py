@@ -82,8 +82,8 @@ def space_map():
             x=.040 if i==3 else .508
         text='    '.join(f'{s.id}  {s.name}' for s in cells.itertuples())
         fig.text(x,.133 if i<3 else .09,text,fontsize=8.5,color={'old':BLUE,'rig':ORANGE,'new':TEAL}[kind])
-    finish(fig,'space','測定した音色の分布','青は従来機種、緑は新機種。橙の A〜N は同じ信号で測った外部ソフトの14設定。',
-           f'31項目を6群に分け、従来機種と外部設定だけで軸を決定。2軸で表せる分散は {ratio.sum():.1%}。近さの計算には31項目すべてを使用。')
+    finish(fig,'space','測定した音色の分布','青は基本の8回路、緑は追加の3回路。橙の A〜N は同じ信号で測った外部ソフトの14設定。',
+           f'31項目を6群に分け、基本8回路と外部設定だけで軸を決定。2軸で表せる分散は {ratio.sum():.1%}。近さの計算には31項目すべてを使用。')
 
 
 def small_multiples(kind):
@@ -148,11 +148,82 @@ def small_multiples(kind):
     finish(fig,kind,title,sub,foot)
 
 
+def match_plot():
+    scores = pd.read_csv(ROOT/'scores.csv').set_index(['pair', 'stage'])
+    bands = pd.read_csv(ROOT/'band-errors.csv').set_index(['pair', 'stage'])
+    fig, axes = plt.subplots(2, 2, figsize=(12.5, 7.4), width_ratios=[1, 1.46])
+    fig.subplots_adjust(left=.155, right=.961, top=.786, bottom=.16, wspace=.235, hspace=.50)
+    for row, (case, title) in enumerate([('same', '同じ演奏'), ('cross', '別の演奏')]):
+        ax, eq = axes[row]
+        ax.set_title(title + '　 /　 MR', loc='left', pad=9)
+        labels = [('masked', '8候補・補正後', BLUE),
+                  ('import', '11候補・読込直後', ORANGE),
+                  ('play', '11候補・補正後', TEAL)]
+        ax.grid(axis='y', visible=False)
+        for y, (phase, name, color) in enumerate(labels):
+            value = scores.loc[(case, phase), 'mr']
+            ax.barh(y, value, height=.54, color=color)
+            ax.text(value+.018, y, f'{value:.3f}', va='center', fontsize=10, color=INK)
+            if phase != 'masked':
+                e = bands.loc[(case, phase)]
+                hz = [int(c[2:]) for c in e.index]
+                eq.plot(hz, e.to_numpy(), '-o', lw=1.8, ms=4, color=color, label=name)
+        ax.set_yticks([0, 1, 2], [k[1] for k in labels])
+        ax.invert_yaxis()
+        ax.set_xlim(0, 1.14)
+        eq.set_title('14帯域の平均絶対差（dB）', loc='left', pad=9)
+        eq.set_xscale('log', base=2)
+        eq.set_xticks(hz[::2]+[hz[-1]], [str(h) for h in hz[::2]+[hz[-1]]])
+        eq.set_ylim(0, 12)
+        eq.set_yticks([0,3,6,9,12])
+        if row:
+            eq.set_xlabel('中心周波数（Hz）')
+    finish(fig, 'match', '録音との再現誤差',
+           '各条件 102 組。同じ演奏の出力を音量調整して比較。左はマルチ解像度スペクトル誤差、右は帯域別の差。どちらも小さいほど近い。',
+           '8候補では同じ推定器から3回路を除き、代替回路で再計算。演奏補正の効果は、橙と緑を比較。')
+
+
+def perf_plot():
+    times = pd.read_csv(ROOT/'cost.csv').set_index('phase')
+    cpu = pd.read_csv(ROOT/'cpu.csv').set_index(['phase', 'amp'])
+    names = read('probes').name.to_list()
+    fig, (ax, info) = plt.subplots(1, 2, figsize=(12.5, 6.5), width_ratios=[1.23, 1.0])
+    fig.subplots_adjust(left=.145, right=.965, top=.78, bottom=.176, wspace=.19)
+    ax.set_title('1コアに対する CPU 時間（%）', loc='left', pad=10)
+    ax.grid(axis='y', visible=False)
+    for i, name in enumerate(names):
+        for phase, pos, color in [('stock', i-.16, BLUE), ('eq14', i+.16, TEAL)]:
+            v = cpu.loc[(phase, name), 'median']
+            ax.barh(pos, v, height=.29, color=color)
+            ax.text(v+.09, pos, f'{v:.2f}', va='center', fontsize=8, color=INK)
+    ax.set_yticks(range(len(names)), names)
+    ax.set_xlim(0, max(cpu['median'])*1.19)
+    ax.set_ylim(len(names)-.45, -.65)
+    info.set_axis_off()
+    info.set_title('演奏中の処理とは別に測った時間', loc='left', pad=10)
+    for i, (key, label) in enumerate([('import','モノ 6.5 秒の解析'), ('stereo','ステレオ 20 秒の解析'),
+                                        ('learn','5 秒の演奏に対する補正計算')]):
+        y = .91 - i*.282
+        info.text(.008, y, label, color=MUTED, transform=info.transAxes, fontsize=10)
+        info.text(.005, y-.13, f"{times.at[key,'ms']:.2f} ms", color=BLUE,
+                  fontsize=18, fontweight='bold', transform=info.transAxes)
+        info.plot([.005, .98], [y-.197]*2, color=GRID, transform=info.transAxes)
+    info.text(.008, .045, '各30回の中央値。録音とファイル読込は含めない。',
+              color=MUTED, transform=info.transAxes, fontsize=9)
+    finish(fig, 'cost', '回路ごとの負荷と解析時間',
+           '青は標準設定、緑は全14帯域の補正を有効化。48 kHz、各6.5秒の演奏を10回ずつ処理した中央値。',
+           'Linux 上の C++ 測定用プログラム。ホストの画面、オーディオ機器、ほかのエフェクトの負荷は含まない。')
+
+
 if __name__=='__main__':
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument('plots',nargs='*')
-    for plot in cli.parse_args().plots or ['space','response','noise','harmonics','level']:
+    for plot in cli.parse_args().plots or ['space','response','noise','harmonics','level','match','cost']:
         if plot=='space':
             space_map()
+        elif plot=='match':
+            match_plot()
+        elif plot=='cost':
+            perf_plot()
         else:
             small_multiples(plot)

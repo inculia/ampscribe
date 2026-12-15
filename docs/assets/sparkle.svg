@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 353" width="960" height="353" role="img" font-family="Noto Sans CJK JP, Yu Gothic, Meiryo, sans-serif"><title>基本波の変化量（dB）</title>
+<rect x="0" y="0" width="960" height="353" rx="10" fill="#f4f8fa"/>
+<text x="25" y="39" font-size="21" font-weight="700" text-anchor="start" fill="#122f47">基本波の変化量（dB）</text>
+<path d="M65 290H915" fill="none" stroke="#cddce3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="47" y="296" font-size="18" font-weight="500" text-anchor="end" fill="#476376">0</text>
+<path d="M65 235.5H915" fill="none" stroke="#cddce3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="47" y="241.5" font-size="18" font-weight="500" text-anchor="end" fill="#476376">2</text>
+<path d="M65 181H915" fill="none" stroke="#cddce3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="47" y="187" font-size="18" font-weight="500" text-anchor="end" fill="#476376">4</text>
+<path d="M65 126.5H915" fill="none" stroke="#cddce3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="47" y="132.5" font-size="18" font-weight="500" text-anchor="end" fill="#476376">6</text>
+<path d="M65 72H915" fill="none" stroke="#cddce3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="47" y="78" font-size="18" font-weight="500" text-anchor="end" fill="#476376">8</text>
+<path d="M65.0 290v5" fill="none" stroke="#476376" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<text x="65" y="318" font-size="18" font-weight="500" text-anchor="middle" fill="#476376">80</text>
+<path d="M230.4 290v5" fill="none" stroke="#476376" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<text x="230.396" y="318" font-size="18" font-weight="500" text-anchor="middle" fill="#476376">196</text>
+<path d="M403.2 290v5" fill="none" stroke="#476376" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<text x="403.249" y="318" font-size="18" font-weight="500" text-anchor="middle" fill="#476376">500</text>
+<path d="M531.2 290v5" fill="none" stroke="#476376" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<text x="531.187" y="318" font-size="18" font-weight="500" text-anchor="middle" fill="#476376">1k</text>
+<path d="M659.1 290v5" fill="none" stroke="#476376" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<text x="659.125" y="318" font-size="18" font-weight="500" text-anchor="middle" fill="#476376">2k</text>
+<path d="M787.1 290v5" fill="none" stroke="#476376" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<text x="787.062" y="318" font-size="18" font-weight="500" text-anchor="middle" fill="#476376">4k</text>
+<path d="M915.0 290v5" fill="none" stroke="#476376" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<text x="915" y="318" font-size="18" font-weight="500" text-anchor="middle" fill="#476376">8k</text>
+<text x="490" y="344" font-size="17" font-weight="500" text-anchor="middle" fill="#476376">周波数（Hz・対数軸）</text>
+<path d="M65.00 289.81 L106.19 289.68 L139.84 289.54 L181.03 289.27 L230.40 288.73 L275.31 287.92 L318.55 286.69 L362.06 284.77 L403.25 282.05 L445.91 277.95 L490.00 271.94 L531.19 264.46 L572.37 255.21 L617.94 243.38 L659.12 231.96 L700.31 220.33 L742.97 207.59 L787.06 191.06 L828.25 173.81 L870.91 176.72 L915.00 188.14" fill="none" stroke="#046b9a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 6"/>
+<path d="M492 32h43" fill="none" stroke="#046b9a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 6"/>
+<text x="547" y="39" font-size="18" font-weight="700" text-anchor="start" fill="#046b9a">SPARKLE 36%</text>
+<circle cx="65.00" cy="289.81" r="3.6" fill="#046b9a"/>
+<circle cx="106.19" cy="289.68" r="3.6" fill="#046b9a"/>
+<circle cx="139.84" cy="289.54" r="3.6" fill="#046b9a"/>
+<circle cx="181.03" cy="289.27" r="3.6" fill="#046b9a"/>
+<circle cx="230.40" cy="288.73" r="3.6" fill="#046b9a"/>
+<circle cx="275.31" cy="287.92" r="3.6" fill="#046b9a"/>
+<circle cx="318.55" cy="286.69" r="3.6" fill="#046b9a"/>
+<circle cx="362.06" cy="284.77" r="3.6" fill="#046b9a"/>
+<circle cx="403.25" cy="282.05" r="3.6" fill="#046b9a"/>
+<circle cx="445.91" cy="277.95" r="3.6" fill="#046b9a"/>
+<circle cx="490.00" cy="271.94" r="3.6" fill="#046b9a"/>
+<circle cx="531.19" cy="264.46" r="3.6" fill="#046b9a"/>
+<circle cx="572.37" cy="255.21" r="3.6" fill="#046b9a"/>
+<circle cx="617.94" cy="243.38" r="3.6" fill="#046b9a"/>
+<circle cx="659.12" cy="231.96" r="3.6" fill="#046b9a"/>
+<circle cx="700.31" cy="220.33" r="3.6" fill="#046b9a"/>
+<circle cx="742.97" cy="207.59" r="3.6" fill="#046b9a"/>
+<circle cx="787.06" cy="191.06" r="3.6" fill="#046b9a"/>
+<circle cx="828.25" cy="173.81" r="3.6" fill="#046b9a"/>
+<circle cx="870.91" cy="176.72" r="3.6" fill="#046b9a"/>
+<circle cx="915.00" cy="188.14" r="3.6" fill="#046b9a"/>
+<path d="M65.00 289.54 L106.19 289.22 L139.84 288.88 L181.03 288.24 L230.40 286.97 L275.31 285.08 L318.55 282.22 L362.06 277.86 L403.25 271.81 L445.91 263.00 L490.00 250.66 L531.19 236.10 L572.37 219.09 L617.94 198.61 L659.12 179.74 L700.31 160.92 L742.97 139.83 L787.06 110.67 L828.25 78.90 L870.91 86.81 L915.00 110.98" fill="none" stroke="#a44a0c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M717 32h43" fill="none" stroke="#a44a0c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<text x="772" y="39" font-size="18" font-weight="700" text-anchor="start" fill="#a44a0c">SPARKLE 72%</text>
+<circle cx="65.00" cy="289.54" r="3.6" fill="#a44a0c"/>
+<circle cx="106.19" cy="289.22" r="3.6" fill="#a44a0c"/>
+<circle cx="139.84" cy="288.88" r="3.6" fill="#a44a0c"/>
+<circle cx="181.03" cy="288.24" r="3.6" fill="#a44a0c"/>
+<circle cx="230.40" cy="286.97" r="3.6" fill="#a44a0c"/>
+<circle cx="275.31" cy="285.08" r="3.6" fill="#a44a0c"/>
+<circle cx="318.55" cy="282.22" r="3.6" fill="#a44a0c"/>
+<circle cx="362.06" cy="277.86" r="3.6" fill="#a44a0c"/>
+<circle cx="403.25" cy="271.81" r="3.6" fill="#a44a0c"/>
+<circle cx="445.91" cy="263.00" r="3.6" fill="#a44a0c"/>
+<circle cx="490.00" cy="250.66" r="3.6" fill="#a44a0c"/>
+<circle cx="531.19" cy="236.10" r="3.6" fill="#a44a0c"/>
+<circle cx="572.37" cy="219.09" r="3.6" fill="#a44a0c"/>
+<circle cx="617.94" cy="198.61" r="3.6" fill="#a44a0c"/>
+<circle cx="659.12" cy="179.74" r="3.6" fill="#a44a0c"/>
+<circle cx="700.31" cy="160.92" r="3.6" fill="#a44a0c"/>
+<circle cx="742.97" cy="139.83" r="3.6" fill="#a44a0c"/>
+<circle cx="787.06" cy="110.67" r="3.6" fill="#a44a0c"/>
+<circle cx="828.25" cy="78.90" r="3.6" fill="#a44a0c"/>
+<circle cx="870.91" cy="86.81" r="3.6" fill="#a44a0c"/>
+<circle cx="915.00" cy="110.98" r="3.6" fill="#a44a0c"/>
+</svg>

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 353" width="960" height="353" role="img" font-family="Noto Sans CJK JP, Yu Gothic, Meiryo, sans-serif"><title>残差と基本波の比（%）</title>
+<rect x="0" y="0" width="960" height="353" rx="10" fill="#f4f8fa"/>
+<text x="25" y="39" font-size="21" font-weight="700" text-anchor="start" fill="#122f47">残差と基本波の比（%）</text>
+<path d="M65 290H915" fill="none" stroke="#cddce3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="47" y="296" font-size="18" font-weight="500" text-anchor="end" fill="#476376">0</text>
+<path d="M65 243.286H915" fill="none" stroke="#cddce3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="47" y="249.286" font-size="18" font-weight="500" text-anchor="end" fill="#476376">3</text>
+<path d="M65 196.571H915" fill="none" stroke="#cddce3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="47" y="202.571" font-size="18" font-weight="500" text-anchor="end" fill="#476376">6</text>
+<path d="M65 149.857H915" fill="none" stroke="#cddce3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="47" y="155.857" font-size="18" font-weight="500" text-anchor="end" fill="#476376">9</text>
+<path d="M65 103.143H915" fill="none" stroke="#cddce3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="47" y="109.143" font-size="18" font-weight="500" text-anchor="end" fill="#476376">12</text>
+<path d="M107.5 290v5" fill="none" stroke="#476376" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<text x="107.5" y="318" font-size="18" font-weight="500" text-anchor="middle" fill="#476376">0.025</text>
+<path d="M235.0 290v5" fill="none" stroke="#476376" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<text x="235" y="318" font-size="18" font-weight="500" text-anchor="middle" fill="#476376">0.1</text>
+<path d="M405.0 290v5" fill="none" stroke="#476376" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<text x="405" y="318" font-size="18" font-weight="500" text-anchor="middle" fill="#476376">0.2</text>
+<path d="M575.0 290v5" fill="none" stroke="#476376" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<text x="575" y="318" font-size="18" font-weight="500" text-anchor="middle" fill="#476376">0.3</text>
+<path d="M745.0 290v5" fill="none" stroke="#476376" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<text x="745" y="318" font-size="18" font-weight="500" text-anchor="middle" fill="#476376">0.4</text>
+<path d="M915.0 290v5" fill="none" stroke="#476376" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<text x="915" y="318" font-size="18" font-weight="500" text-anchor="middle" fill="#476376">0.5</text>
+<text x="490" y="344" font-size="17" font-weight="500" text-anchor="middle" fill="#476376">入力のピーク振幅（1.0 がフルスケール）</text>
+<path d="M107.50 286.75 L150.00 286.74 L192.50 286.44 L235.00 285.68 L277.50 284.71 L320.00 283.56 L362.50 282.26 L405.00 280.81 L447.50 279.22 L490.00 277.49 L532.50 275.62 L575.00 273.63 L617.50 271.52 L660.00 269.30 L702.50 266.98 L745.00 264.57 L787.50 262.08 L830.00 259.52 L872.50 256.88 L915.00 254.20" fill="none" stroke="#046b9a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 6"/>
+<path d="M492 32h43" fill="none" stroke="#046b9a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 6"/>
+<text x="547" y="39" font-size="18" font-weight="700" text-anchor="start" fill="#046b9a">US Sparkle</text>
+<circle cx="107.50" cy="286.75" r="3.6" fill="#046b9a"/>
+<circle cx="150.00" cy="286.74" r="3.6" fill="#046b9a"/>
+<circle cx="192.50" cy="286.44" r="3.6" fill="#046b9a"/>
+<circle cx="235.00" cy="285.68" r="3.6" fill="#046b9a"/>
+<circle cx="277.50" cy="284.71" r="3.6" fill="#046b9a"/>
+<circle cx="320.00" cy="283.56" r="3.6" fill="#046b9a"/>
+<circle cx="362.50" cy="282.26" r="3.6" fill="#046b9a"/>
+<circle cx="405.00" cy="280.81" r="3.6" fill="#046b9a"/>
+<circle cx="447.50" cy="279.22" r="3.6" fill="#046b9a"/>
+<circle cx="490.00" cy="277.49" r="3.6" fill="#046b9a"/>
+<circle cx="532.50" cy="275.62" r="3.6" fill="#046b9a"/>
+<circle cx="575.00" cy="273.63" r="3.6" fill="#046b9a"/>
+<circle cx="617.50" cy="271.52" r="3.6" fill="#046b9a"/>
+<circle cx="660.00" cy="269.30" r="3.6" fill="#046b9a"/>
+<circle cx="702.50" cy="266.98" r="3.6" fill="#046b9a"/>
+<circle cx="745.00" cy="264.57" r="3.6" fill="#046b9a"/>
+<circle cx="787.50" cy="262.08" r="3.6" fill="#046b9a"/>
+<circle cx="830.00" cy="259.52" r="3.6" fill="#046b9a"/>
+<circle cx="872.50" cy="256.88" r="3.6" fill="#046b9a"/>
+<circle cx="915.00" cy="254.20" r="3.6" fill="#046b9a"/>
+<path d="M107.50 280.60 L150.00 274.01 L192.50 263.34 L235.00 250.53 L277.50 237.18 L320.00 224.00 L362.50 211.33 L405.00 199.31 L447.50 187.97 L490.00 177.50 L532.50 168.30 L575.00 159.49 L617.50 151.01 L660.00 142.83 L702.50 134.93 L745.00 127.28 L787.50 119.89 L830.00 112.73 L872.50 105.81 L915.00 99.10" fill="none" stroke="#a44a0c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M717 32h43" fill="none" stroke="#a44a0c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<text x="772" y="39" font-size="18" font-weight="700" text-anchor="start" fill="#a44a0c">US Edge</text>
+<circle cx="107.50" cy="280.60" r="3.6" fill="#a44a0c"/>
+<circle cx="150.00" cy="274.01" r="3.6" fill="#a44a0c"/>
+<circle cx="192.50" cy="263.34" r="3.6" fill="#a44a0c"/>
+<circle cx="235.00" cy="250.53" r="3.6" fill="#a44a0c"/>
+<circle cx="277.50" cy="237.18" r="3.6" fill="#a44a0c"/>
+<circle cx="320.00" cy="224.00" r="3.6" fill="#a44a0c"/>
+<circle cx="362.50" cy="211.33" r="3.6" fill="#a44a0c"/>
+<circle cx="405.00" cy="199.31" r="3.6" fill="#a44a0c"/>
+<circle cx="447.50" cy="187.97" r="3.6" fill="#a44a0c"/>
+<circle cx="490.00" cy="177.50" r="3.6" fill="#a44a0c"/>
+<circle cx="532.50" cy="168.30" r="3.6" fill="#a44a0c"/>
+<circle cx="575.00" cy="159.49" r="3.6" fill="#a44a0c"/>
+<circle cx="617.50" cy="151.01" r="3.6" fill="#a44a0c"/>
+<circle cx="660.00" cy="142.83" r="3.6" fill="#a44a0c"/>
+<circle cx="702.50" cy="134.93" r="3.6" fill="#a44a0c"/>
+<circle cx="745.00" cy="127.28" r="3.6" fill="#a44a0c"/>
+<circle cx="787.50" cy="119.89" r="3.6" fill="#a44a0c"/>
+<circle cx="830.00" cy="112.73" r="3.6" fill="#a44a0c"/>
+<circle cx="872.50" cy="105.81" r="3.6" fill="#a44a0c"/>
+<circle cx="915.00" cy="99.10" r="3.6" fill="#a44a0c"/>
+</svg>
