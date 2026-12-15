@@ -1,0 +1,5 @@
+* text=auto
+*.ttf binary
+*.sh text eol=lf
+*.py text eol=lf
+Makefile text eol=lf

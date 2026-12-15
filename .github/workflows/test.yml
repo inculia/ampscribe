@@ -1,0 +1,22 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run native DSP and analyzer tests
+        run: |
+          if [ -f test.sh ]; then
+            sh ./test.sh
+          else
+            echo "test.sh is not added yet."
+          fi
