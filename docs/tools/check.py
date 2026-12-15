@@ -41,6 +41,11 @@ def compare_sources():
     info = (SRC / "DistrhoPluginInfo.h").read_text(encoding="utf-8")
     prepare = (SRC / "prepare.py").read_text(encoding="utf-8")
     name = first(r'PLUGIN_NAME "(.+?)"', info)
+    brand = first(r'PLUGIN_BRAND "(.+?)"', info)
+    equal(first(r'getMaker\(\).*?return "(.+?)"', plugin), brand, "VST3 maker")
+    for notice in (ROOT / "LICENSE", ROOT / "licenses" / f"{name}.txt"):
+        holder = first(r'Copyright \(c\) \d{4} ([^\r\n]+)', notice.read_text(encoding="utf-8"))
+        equal(holder, brand, str(notice.relative_to(ROOT)))
     ver = first(r'd_version\(([\d, ]+)\)', plugin).replace(",", ".").replace(" ", "")
     uid = first(r'PLUGIN_UNIQUE_ID (\w+)', info)
     state = first(r'state.key="(.+?)"', plugin)

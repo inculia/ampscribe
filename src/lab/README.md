@@ -50,7 +50,7 @@ python3 lab/noise.py build/basic/ampscribe.so build/basic/noise.csv
 |[caps](https://deb.debian.org/debian/pool/main/c/caps/caps_0.9.26-1_amd64.deb)|`5bd4e783ece1c4cde097dd77b2ee8992af60b2881528b68b0602f702f4bec3cf`|
 |[guitarix-lv2](https://deb.debian.org/debian/pool/main/g/guitarix/guitarix-lv2_0.46.0+dfsg-1_amd64.deb)|`37c9e8c5745123e54c6b67f3f9553a8b89d238f8e7eae9dfc03219a6add14835`|
 
-`rigs.py` に入力ゲイン、低域カット、ペダル、アンプ、スピーカーと各つまみを固定しました。Glass、Warm、Edge、Vintage、British、Boutique、HotStack、Modern、Djent、Fuzz、FuzzFace、Metal、Blues、Jazz の14設定は試験で狙った音色を表します。実機やジャンルの正解ラベルには使いません。
+`rigs.py` に入力ゲイン、低域カット、ペダル、アンプ、スピーカーと各つまみを固定しました。Glass、Warm、Edge、Vintage、British、Boutique、HotStack、Modern、Djent、Fuzz、Deep Fuzz（図の K）、Metal、Blues、Jazz の14設定は試験で狙った音色を表します。実機やジャンルの正解ラベルには使いません。
 
 ## 比較の読み方
 

@@ -44,6 +44,8 @@ def finish(fig,name,head,subtitle,note):
 
 def space_map():
     positions,ratio,near=measurements()
+    # Use a descriptive legend while retaining the source identifiers in measurement CSVs.
+    positions = positions.replace({"name": {"FuzzFace": "Deep Fuzz"}})
     fig,axs=plt.subplots(1,2,figsize=(12.5,6.1))
     fig.subplots_adjust(left=.072,right=.978,top=.765,bottom=.285,wspace=.112)
     for j,ax in enumerate(axs):

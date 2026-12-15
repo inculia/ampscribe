@@ -84,8 +84,8 @@ MR は 512、2,048、8,192 点で測ったスペクトルの相対誤差と対�
 
 ### クリーン系の試奏記事
 
-- [Bonedo · Fender Tone Master Deluxe Reverb](https://www.bonedo.de/artikel/fender-tone-master-deluxe-reverb-test/)　ストラトキャスター、テレキャスターの高域やレスポールでの歪みを聴き比べる例。
-- [Bonedo · Fender ’65 Princeton Reverb Lac. Tweed](https://www.bonedo.de/artikel/fender-65-princeton-reverb-lac-tweed-test/)　音量による歪み始めの変化を聴く例。
+- [Bonedo · ギターを替えた試奏](https://www.bonedo.de/artikel/fender-tone-master-deluxe-reverb-test/)　ピックアップの違いによる高域の響きや歪み方を聴き比べる例。
+- [Bonedo · 音量を変えた試奏](https://www.bonedo.de/artikel/fender-65-princeton-reverb-lac-tweed-test/)　音量による歪み始めの変化を聴く例。
 
 記事へのリンクのみです。試奏の音声は学習用の録音にも配布物にも含めません。
 
