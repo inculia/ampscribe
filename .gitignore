@@ -35,6 +35,25 @@ __pycache__/
 *.vstpreset
 *.ttlive
 *.ttai
+# Ignore local training results. Only the reviewed product header is tracked.
+Network.h
+!/src/Network.h
+*.npy
+*.npz
+*.onnx
+*.pt
+*.pth
+*.ckpt
+*.pkl
+*.joblib
+*.safetensors
+*.tflite
+*.h5
+*.AIFF
+*.aac
+*.mka
+*.webm
+**/lab/results/
 .env
 .env.*
 .DS_Store

@@ -1,0 +1,27 @@
+Guitar-TECHS, Zenodo record 14963133
+https://zenodo.org/records/14963133
+Hegel Emmanuel Pedroza Villalobos, Termeh Taheri, Wallace Abreu,
+Ryan Corey and Iran R. Roman (2025).
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+Attribution and changes
+AmpScribe 1.0.0 uses recorded guitar only for offline training. Short
+direct-input crops from P3_music tracks 01 to 09 and P1 PalmMute, Vibrato,
+Set2_Maj7 and D were level adjusted, filtered and reamped with AmpScribe DSP.
+The weights and calibration tables contain derived statistics. P3 tracks
+10 to 12, P1 Set4_maj and Bendings, and all P2 recordings are excluded
+from training. See src/lab/recordings.json for the exact source paths,
+checksums and splits. No original audio is embedded in the plug-in.
+
+The optional listening examples are excerpted, edited, gain-adjusted,
+faded, padded and optionally reamped as indicated. The DI examples have no
+amp processing. These audio adaptations are available under CC BY 4.0.
+The authors do not endorse this software.
+
+Dataset paper
+Hegel Pedroza, Wallace Abreu, Ryan M. Corey and Iran R. Roman (2025).
+"Guitar-TECHS: An Electric Guitar Dataset Covering Techniques, Musical
+Excerpts, Chords and Scales Using a Diverse Array of Hardware."
+ICASSP 2025, IEEE International Conference on Acoustics, Speech and
+Signal Processing, pp. 1-5. https://doi.org/10.1109/ICASSP49660.2025.10887996

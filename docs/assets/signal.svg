@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 415" width="960" height="415" role="img" font-family="Noto Sans CJK JP, Yu Gothic, Meiryo, sans-serif"><title>入力から出力までの信号経路と演奏補正の測定点</title>
+<defs><marker id="head" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#476376"/></marker></defs>
+<rect x="0" y="0" width="960" height="415" rx="12" fill="#f4f8fa"/>
+<rect x="24" y="92" width="197" height="83" rx="8" fill="#122f47"/>
+<text x="122.5" y="126" font-size="23" font-weight="700" text-anchor="middle" fill="#ffffff">ギター入力</text>
+<text x="122.5" y="155" font-size="18" font-weight="500" text-anchor="middle" fill="#ffffff">DI ・ L / R</text>
+<rect x="263" y="92" width="197" height="83" rx="8" fill="#ddeaf0"/>
+<text x="361.5" y="126" font-size="23" font-weight="700" text-anchor="middle" fill="#122f47">入力と音作り</text>
+<text x="361.5" y="155" font-size="18" font-weight="500" text-anchor="middle" fill="#122f47">INPUT・GATE 等</text>
+<rect x="502" y="92" width="197" height="83" rx="8" fill="#ddeaf0"/>
+<text x="600.5" y="126" font-size="23" font-weight="700" text-anchor="middle" fill="#122f47">4倍レート</text>
+<text x="600.5" y="155" font-size="18" font-weight="500" text-anchor="middle" fill="#122f47">プリ段と出力段</text>
+<rect x="741" y="92" width="197" height="83" rx="8" fill="#ddeaf0"/>
+<text x="839.5" y="126" font-size="23" font-weight="700" text-anchor="middle" fill="#122f47">キャビネット</text>
+<text x="839.5" y="155" font-size="18" font-weight="500" text-anchor="middle" fill="#122f47">スピーカー応答</text>
+<rect x="741" y="253" width="197" height="83" rx="8" fill="#d2ecf7"/>
+<text x="839.5" y="287" font-size="23" font-weight="700" text-anchor="middle" fill="#046b9a">TRIM → MATCH</text>
+<text x="839.5" y="316" font-size="18" font-weight="500" text-anchor="middle" fill="#046b9a">音量と14帯域の補正</text>
+<rect x="502" y="253" width="197" height="83" rx="8" fill="#ddeaf0"/>
+<text x="600.5" y="287" font-size="23" font-weight="700" text-anchor="middle" fill="#122f47">空間処理</text>
+<text x="600.5" y="316" font-size="18" font-weight="500" text-anchor="middle" fill="#122f47">WIDTH・ROOM</text>
+<rect x="263" y="253" width="197" height="83" rx="8" fill="#ddeaf0"/>
+<text x="361.5" y="287" font-size="23" font-weight="700" text-anchor="middle" fill="#122f47">原音と合成</text>
+<text x="361.5" y="316" font-size="18" font-weight="500" text-anchor="middle" fill="#122f47">MIX → OUTPUT</text>
+<rect x="24" y="253" width="197" height="83" rx="8" fill="#122f47"/>
+<text x="122.5" y="287" font-size="23" font-weight="700" text-anchor="middle" fill="#ffffff">出力</text>
+<text x="122.5" y="316" font-size="18" font-weight="500" text-anchor="middle" fill="#ffffff">保護・バイパス</text>
+<path d="M222 133H257" fill="none" stroke="#476376" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#head)"/>
+<path d="M461 133H496" fill="none" stroke="#476376" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#head)"/>
+<path d="M700 133H735" fill="none" stroke="#476376" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#head)"/>
+<path d="M839 176V248" fill="none" stroke="#476376" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#head)"/>
+<path d="M740 294H704" fill="none" stroke="#476376" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#head)"/>
+<path d="M501 294H465" fill="none" stroke="#476376" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#head)"/>
+<path d="M262 294H226" fill="none" stroke="#476376" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#head)"/>
+<path d="M839 214H696" fill="none" stroke="#476376" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#head)"/>
+<path d="M356 214H390" fill="none" stroke="#476376" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#head)"/>
+<rect x="397" y="193" width="290" height="42" rx="6" fill="#f9e6ce"/>
+<text x="542" y="221" font-size="19" font-weight="700" text-anchor="middle" fill="#a44a0c">直録りとアンプ音を5秒測定</text>
+<path d="M123 176V215H356V248" fill="none" stroke="#476376" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#head)"/>
+<text x="240" y="205" font-size="17" font-weight="500" text-anchor="middle" fill="#476376">原音経路</text>
+<text x="24" y="42" font-size="25" font-weight="700" text-anchor="start" fill="#122f47">演奏中の信号経路</text>
+<text x="936" y="42" font-size="18" font-weight="700" text-anchor="end" fill="#046b9a">AmpScribe  1.0.0</text>
+<text x="24" y="386" font-size="19" font-weight="500" text-anchor="start" fill="#476376">バイパス時は、入力から出力へ直接つながります。</text>
+</svg>
