@@ -2,8 +2,10 @@
 import argparse
 from base64 import b64encode
 from dataclasses import dataclass
+from datetime import datetime, timezone
 from functools import lru_cache
 from html import escape
+import os
 from pathlib import Path
 import re
 import shutil
@@ -172,6 +174,23 @@ def build(out):
     return html
 
 
+def stamp_pdf(path):
+    """Use the source date for Skia's two PDF metadata times, preserving xref offsets."""
+    epoch = os.environ.get("SOURCE_DATE_EPOCH")
+    date = (datetime.fromtimestamp(int(epoch), timezone.utc) if epoch
+            else datetime.strptime(ISSUE, "%Y.%m.%d").replace(tzinfo=timezone.utc))
+    digits = date.strftime("%Y%m%d%H%M%S").encode("ascii")
+    data = path.read_bytes()
+    info, end, pages = data.partition(b"endobj")
+    if end and b"/Producer (Skia/PDF" in info and b"stream" not in info:
+        result, count = re.subn(rb"(/(?:CreationDate|ModDate) \(D:)\d{14}(?=\+00'00'\))",
+                                lambda m: m[1] + digits, info)
+        if count == 2 and len(result) == len(info):
+            path.write_bytes(result + end + pages)
+            return
+    print("Unrecognized PDF metadata layout. Keeping original timestamps.")
+
+
 def print_pdf(html, browser):
     from playwright.sync_api import sync_playwright
     pdf = html.parent / "pdf" / f"{BOOK}.pdf"
@@ -196,6 +215,7 @@ def print_pdf(html, browser):
             raise RuntimeError("Check page overflow, fonts or CSS: " + ", ".join(issue))
         tab.pdf(path=pdf, prefer_css_page_size=True, print_background=True, outline=True, tagged=True)
         chrome.close()
+    stamp_pdf(pdf)
     print(pdf)
 
 

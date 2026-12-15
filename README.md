@@ -16,7 +16,7 @@
 
 ## Windows 用 ZIP からインストール
 
-ビルド済みの `AmpScribe-1.0.0-Win64.zip` を使う場合は展開し、`AmpScribe.vst3` フォルダー全体を `C:\Program Files\Common Files\VST3` にコピーします。DAW からプラグインを再スキャンしてください。GitHub の Source code は開発用のソース一式です。配布用 ZIP の作成方法とハッシュの確認方法は [リリース手順](docs/release.md) にあります。
+ビルド済みの `AmpScribe-1.0.0-Win64.zip` を使う場合は展開し、`AmpScribe.vst3` フォルダー全体を `C:\Program Files\Common Files\VST3` にコピーします。DAW からプラグインを再スキャンしてください。GitHub の Source code は開発用のソース一式です。
 
 ## ソースから作る
 
@@ -38,6 +38,10 @@ sh ./build.sh
 
 - [ビルドとオフラインでの再作成](src/BUILD.md) · [学習方法と限界](src/MODEL.md) · [実演での比較・測定](src/lab/README.md)
 - [HTML・PDF の作成](docs/07-development.md) · [動作確認の範囲](docs/08-evidence.md) · [脆弱性の報告](SECURITY.md)
+
+## 配布用 ZIP の作成
+
+[リリース手順](docs/release.md)の環境を用意し、`RELEASE_TAG=v1.0.0 sh ./package.sh` を実行します。テスト、ビルドと説明書の生成後、`dist/release/` に Windows 版 ZIP と `.zip.sha256` を出力します。タグの作成やアップロードは行いません。
 
 ## ライセンス
 
