@@ -7,8 +7,8 @@ case "${1:-ai}" in
   *) printf 'Usage: %s [ai]\n' "$0" >&2; exit 2 ;;
 esac
 plugin=AmpScribe.vst3
-if [ ! -s "$base/src/build/Network.h" ]; then
-  printf '%s\n' 'Run sh ./train.sh first. No trained parameters are distributed. See README.md.' >&2
+if [ ! -s "$base/src/Network.h" ]; then
+  printf '%s\n' 'Missing src/Network.h. Restore the release coefficients from the source checkout.' >&2
   exit 1
 fi
 if [ -z "${ZIG:-}" ] && [ -x "$base/build/toolchain/ziglang/zig" ]; then

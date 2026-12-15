@@ -22,8 +22,6 @@ def build(temp):
     lab = Path(__file__).parent.resolve()
     for header in lab.parent.glob('*.h'):
         shutil.copyfile(header,temp/header.name)
-    (temp/'build').mkdir()
-    shutil.copyfile(lab.parent/'build/Network.h',temp/'build/Network.h')
     path = temp/'Inference.h'
     content = path.read_text()
     anchor = ' if(ranking)*ranking=score;'

@@ -1,15 +1,16 @@
 # AmpScribe Lab
 
-Windows 用プラグインを読み込まず、同じ C++ 実装を Linux で測定します。学習済みモデルの再生成は [BUILD.md](../BUILD.md)、推定方法は [MODEL.md](../MODEL.md) にあります。通常の演奏でこのディレクトリのプログラムが実行されることはありません。
+Windows 用プラグインを読み込まず、同じ C++ 実装を Linux で測定します。通常の測定では [配布用の係数](../Network.h) を使います。モデルの再生成は [BUILD.md](../BUILD.md)、推定方法は [MODEL.md](../MODEL.md) にあります。通常の演奏でこのディレクトリのプログラムが実行されることはありません。
 
 ## 前提と手順
 
-Linux x86_64、Bash、g++、[固定版の Python 環境](requirements.txt)、Noto Sans CJK JP を使います。最初にリポジトリ直下で `sh ./train.sh` と `sh ./build.sh` を完了してください。以下はその仮想環境で実行します。
+Linux x86_64、Bash、g++、[固定版の Python 環境](requirements.txt)、Noto Sans CJK JP を使います。最初にリポジトリ直下で `sh ./build.sh` を完了してください。以下はその仮想環境で実行します。
 
 ```sh
 cd src
 python3 lab/corpus.py --fetch
 python3 lab/corpus.py --verify
+sh ./generate.sh
 sh ./generate.sh --test
 bash lab/reproduce.sh
 ```
@@ -19,7 +20,7 @@ bash lab/reproduce.sh
 - [recordings.json](recordings.json) は配布元、ZIP 内の位置、検査値、用途を記したメタデータです。ダウンロードした波形を保存する場所は Git の対象外です。[corpus.py](corpus.py) は ZIP メンバー、WAV と取り出した PCM を照合し、重複を拒否します。
 - `generate.sh --test` は `build/holdout.txt` に評価用の特徴を作成します。学習側の `parts.txt` とは別ファイルです。`train.py` はこの評価ファイルを読みません。
 - `reproduce.sh` は新しい `build/measurements` に出力します。再実行は `bash lab/reproduce.sh build/second-run` のように別の出力先を指定します。`VST_MODULE` は Windows 用の内部モジュールを指定するための環境変数です。測るのはサイズと SHA-256 です。
-- 基本測定だけなら下記の短い手順を利用できます。`--fetch`、外部アンプと測定用のホストは不要です。学習済み係数を用意し、`src` で実行します。
+- 基本測定だけなら下記の短い手順を利用できます。`--fetch`、外部アンプと測定用のホストは不要です。`src` で実行します。
 
 ```sh
 mkdir -p build/basic

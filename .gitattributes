@@ -1,5 +1,6 @@
 * text=auto
 *.ttf binary
+/src/Network.h text eol=lf
 *.sh text eol=lf
 *.py text eol=lf
 Makefile text eol=lf

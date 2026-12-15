@@ -35,8 +35,9 @@ __pycache__/
 *.vstpreset
 *.ttlive
 *.ttai
-# Local training cache, learned coefficients and rendered comparisons
+# Ignore local training results. Only the reviewed product header is tracked.
 Network.h
+!/src/Network.h
 *.npy
 *.npz
 *.onnx

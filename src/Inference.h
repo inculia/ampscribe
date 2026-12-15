@@ -1,7 +1,7 @@
 #pragma once
 #include "Spectrum.h"
 #include "Params.h"
-#include "build/Network.h"
+#include "Network.h"
 
 // All network inference happens in the import worker. No runtime or model
 // files are needed. The audio callback only sees controls and a fixed EQ.

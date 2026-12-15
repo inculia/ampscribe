@@ -10,8 +10,8 @@ if [[ -e "$out" ]]; then
     echo "Choose a new output directory. Already exists: $out" >&2
     exit 2
 fi
-if [[ ! -s ../build/Network.h || ! -s ../build/parts.txt || ! -s ../build/holdout.txt ]]; then
-    echo 'Train the model, then run generate.sh --test. See README.md.' >&2
+if [[ ! -s ../Network.h || ! -s ../build/parts.txt || ! -s ../build/holdout.txt ]]; then
+    echo 'Check Network.h, then run generate.sh and generate.sh --test. See README.md.' >&2
     exit 2
 fi
 if [[ ! -s "$module" || ! -f "$module" ]]; then

@@ -1,7 +1,5 @@
 #include "MatchCore.h"
-#ifdef TEST_WITH_NETWORK
 #include "Matching.h"
-#endif
 // Real-time and analyzer invariants. Test signals only, never audition audio.
 #include "Engine.h"
 #include "Voice.h"
@@ -94,13 +92,11 @@ static void stereo(){
   }
  }
  puts("stereo separation, channel permutation and polarity OK");
-#ifdef TEST_WITH_NETWORK
  ai::Scores scores{};
  auto estimate=ai::estimate(pair,&scores);
  assert(estimate.family==ai::estimate(swapped).family);
  assert(std::abs(std::accumulate(scores.begin(),scores.end(),0.)-1)<1e-8);
  puts("classifier scores OK");
-#endif
 }
 int main(){
  static_assert(tt::USClean==0&&tt::Modern==6&&tt::EndTone==7&&tt::Prism==8&&tt::Iron==9&&tt::Fuzz==10);

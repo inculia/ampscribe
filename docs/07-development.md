@@ -11,28 +11,23 @@ sh ./test.sh
 python3 docs/tools/check.py
 ```
 
-オーディオと説明書の基本テストは通信しません。学習済み係数がない場合、推定器を必要とするテストは省略され、その旨が表示されます。
+オーディオ、推定器、説明書のテストは通信しません。試聴と評価に使った[配布用の係数](../src/Network.h)をソースに含めているので、録音の取得や再学習は不要です。
 
-### 2　依存関係と係数を用意する
+### 2　コンパイラーを用意する
 
 ```sh
-python3 -m venv build/venv
-. build/venv/bin/activate
-python3 -m pip install -r src/lab/requirements.txt
 python3 -m pip install --target build/toolchain ziglang==0.13.0
-sh ./train.sh --fetch
 ```
 
-この例では最初に外部からパッケージと録音を取得します。録音の利用条件は[出典と利用条件](08-evidence.md)をご覧ください。
+この例では Zig 0.13.0 を作業フォルダー内にインストールします。既に同じ版がある場合は `ZIG` にその実行ファイルを指定できます。
 
-### 3　推定器を含めて検証する
+### 3　Windows 用 VST3 を作る
 
 ```sh
-REQUIRE_NETWORK=1 sh ./test.sh
 sh ./build.sh
 ```
 
-`REQUIRE_NETWORK` はニューラルネットの有無を確認するための指定です。最初のビルド時には DPF、Pugl、PlutoVG の決められた版を取得します。完成した **dist/AmpScribe.vst3** フォルダー全体を DAW に設置します。
+最初のビルド時には DPF、Pugl、PlutoVG の決められた版を取得します。完成した **dist/AmpScribe.vst3** フォルダー全体を DAW に設置します。学習時に使う Python の数値計算ライブラリも通常のビルドには不要です。
 
 *詳細　[ビルドとキャッシュの指定方法](../src/BUILD.md) ・ [取得先と検査値](../src/prepare.py)*
 
@@ -52,11 +47,11 @@ sh ./build.sh
 
 1. [corpus.py](../src/lab/corpus.py) が [録音一覧](../src/lab/recordings.json) と照合し、48 kHz の録音をキャッシュします。学習だけなら開発分を含む16本を取得します。
 2. [parts.py](../src/parts.py) が演奏区間を選び、[examples.cpp](../src/examples.cpp) が11種類の回路で処理します。学習では1区間から条件を変えた2組を作ります。
-3. [train.py](../src/train.py) が分類器2個と回帰器1個を学習し、基準スペクトルと感度表を求めます。`src/build/Network.h` に書き出し、ビルド時に組み込みます。
+3. [train.py](../src/train.py) が分類器2個と回帰器1個を学習し、基準スペクトルと感度表を求めます。再学習の結果は `src/build/Network.h` に書き出し、配布用の係数とは区別します。
 
 ### キャッシュを再利用する
 
-取得済みの環境では `sh ./train.sh` で再生成できます。`LABDATA` にキャッシュを、`GUITAR_ARCHIVES` にダウンロード済み ZIP のディレクトリを指定できます。外部のアンプやマイクの音、EGFxSet の録音は学習には使いません。
+[学習環境](../src/BUILD.md)で初回は `sh ./train.sh --fetch`、取得済みなら `sh ./train.sh` を実行します。`LABDATA` にキャッシュを、`GUITAR_ARCHIVES` にダウンロード済み ZIP のディレクトリを指定できます。外部のアンプやマイクの音、EGFxSet の録音は学習には使いません。
 
 *計算の仕様　[学習と評価の手順](../src/MODEL.md) ・ [C++ での推定](../src/Inference.h)*
 
@@ -75,11 +70,12 @@ sh ./build.sh
 
 ### 学習に使わなかった演奏を評価する
 
-ビルド後に `src` へ移動します。以下は全録音を取得する例です。最終評価の特徴量を別ファイルに生成し、C++ で推定します。
+[学習環境](../src/BUILD.md)を用意し、`src` へ移動します。以下は全録音を取得する例です。最終評価の特徴量を別ファイルに生成し、C++ で推定します。
 
 ```sh
 cd src
 python3 lab/corpus.py --fetch
+sh ./generate.sh
 sh ./generate.sh --test
 g++ -O3 -std=c++17 evaluate.cpp -o build/evaluate
 build/evaluate --test

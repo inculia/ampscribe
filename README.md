@@ -27,19 +27,14 @@ sh ./test.sh
 python3 docs/tools/check.py
 ```
 
-このリポジトリには録音、学習済み係数、実行ファイルを収録していません。推定機能を含むビルドには [Guitar-TECHS](https://zenodo.org/records/14963133) の実演とローカル学習が必要です。以下は Linux x86_64、Python 3.12、GNU Make、curl を使う例です。初回の依存関係とデータの取得には通信が発生します。
+試聴・評価に使用した推定用の数値は [src/Network.h](src/Network.h) に固定しています。通常のビルドに録音や再学習は不要です。以下は Linux x86_64、Python 3.12、GNU Make、curl を使う例です。初回はコンパイラーとビルド用ライブラリを取得します。
 
 ```sh
-python3 -m venv build/venv
-. build/venv/bin/activate
-python3 -m pip install -r src/lab/requirements.txt
 python3 -m pip install --target build/toolchain ziglang==0.13.0
-sh ./train.sh --fetch
-REQUIRE_NETWORK=1 sh ./test.sh
 sh ./build.sh
 ```
 
-`dist/AmpScribe.vst3` フォルダーを丸ごと `C:\Program Files\Common Files\VST3` にコピーし、VST3 対応の DAW から再スキャンしてください。`REQUIRE_NETWORK` は学習済みニューラルネットを必須にするテスト指定です。テストは通信しません。
+`dist/AmpScribe.vst3` フォルダーを丸ごと `C:\Program Files\Common Files\VST3` にコピーし、VST3 対応の DAW から再スキャンしてください。録音、学習途中のデータ、実行ファイルは Git の対象外です。再学習は研究・検証用の独立した手順です。
 
 - [ビルドとオフラインでの再作成](src/BUILD.md) · [学習方法と限界](src/MODEL.md) · [実演での比較・測定](src/lab/README.md)
 - [HTML・PDF の作成](docs/07-development.md) · [動作確認の範囲](docs/08-evidence.md) · [脆弱性の報告](SECURITY.md)

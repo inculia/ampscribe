@@ -1,7 +1,5 @@
 #include "MatchCore.h"
-#ifdef TEST_WITH_NETWORK
 #include "Matching.h"
-#endif
 #include "Calibration.h"
 #include "Voice.h"
 #include <cassert>

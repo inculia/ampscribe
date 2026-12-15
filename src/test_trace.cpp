@@ -1,7 +1,5 @@
 #include "MatchCore.h"
-#ifdef TEST_WITH_NETWORK
 #include "Matching.h"
-#endif
 #include "Engine.h"
 #include "Voice.h"
 #include <cassert>
@@ -21,11 +19,7 @@ void checkProfile(){
  for(int i=0;i<NP;i++){
   Profile p;p.loaded=true;p.name="ギターの音色.flac";p.tenths=122;
   p.estimate={i,143,58,56,34,584};p.preset=i;
-#ifdef TEST_WITH_NETWORK
   p.target=baseline(p);switchModel(p,i);
-#else
-  selectModel(p,i);
-#endif
   assert(settings(p)[Sparkle]==34&&std::abs(settings(p)[Drive]-14.3f)<.001);
   for(float x:p.eq)assert(std::abs(x)<.01);
   std::string encoded=encode(p);Profile clone;
@@ -126,10 +120,8 @@ void blindAnalysis(){
  auto a=measure(x,sr,1),b=measure(y,sr,1);assert(a.segments.size()>1);
  for(size_t j=0;j<a.x.size();j++)assert(std::abs(a.x[j]-b.x[j])<1.e-4);
  auto left=referenceProfile(a,"crunch.wav"),right=referenceProfile(b,"clean.wav");
-#ifdef TEST_WITH_NETWORK
  left=analyzeProfile(a,"crunch.wav");right=analyzeProfile(b,"clean.wav");
  switchModel(left,left.preset);
-#endif
  assert(settings(left)==settings(right)&&left.eq==right.eq);
  assert(encode(left)!=encode(right));
  // An exchange publishes the choice and all bands together.

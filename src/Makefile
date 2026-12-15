@@ -29,7 +29,7 @@ $(B)/Decode.o: Decode.cpp Decode.h Spectrum.h Trace.h $(wildcard vendor/*.h) | $
 	$(ZIG) c++ $(FLAGS) -c $< -o $@
 $(B)/Plugin.o: Plugin.cpp Engine.h Circuit.h DriveStage.h Live.h Trace.h TraceEQ.h DistrhoPluginInfo.h Params.h | $(B)
 	$(ZIG) c++ $(FLAGS) -c $< -o $@
-$(B)/Editor.o: Editor.cpp Panel.h Labels.h Trace.h Spectrum.h $(B)/Network.h Inference.h MatchCore.h Matching.h Calibration.h Engine.h Circuit.h DriveStage.h Live.h TraceEQ.h Decode.h FileUI.h Voice.h DistrhoPluginInfo.h Params.h $(B)/Fonts.h | $(B)
+$(B)/Editor.o: Editor.cpp Panel.h Labels.h Trace.h Spectrum.h Network.h Inference.h MatchCore.h Matching.h Calibration.h Engine.h Circuit.h DriveStage.h Live.h TraceEQ.h Decode.h FileUI.h Voice.h DistrhoPluginInfo.h Params.h $(B)/Fonts.h | $(B)
 	$(ZIG) c++ $(FLAGS) -c $< -o $@
 $(B)/Fonts.h: embed.py $(wildcard fonts/*.ttf) | $(B)
 	python3 embed.py

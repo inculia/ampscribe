@@ -16,4 +16,9 @@ python3 lab/corpus.py --training --archives "$archives" $fetch
 sh generate.sh
 python3 train.py --output build/Network.next
 mv build/Network.next build/Network.h
-sha256sum build/Network.h
+sha256sum Network.h build/Network.h
+if cmp -s Network.h build/Network.h; then
+  echo 'Identical to the committed release model.'
+else
+  echo 'Training produced different coefficients. The release model is unchanged.' >&2
+fi
