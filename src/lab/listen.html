@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>AmpScribe 1.0.0　ギター試聴室</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#f6f4ef;--soft:#aec2ce;--muted:#95abb9;--surface:#142433;--line:#314758;--ice:#88d6ff;--amber:#ffc576}
+body{margin:0;background:#0b1520;color:var(--ink);font:15px/1.6 "Yu Gothic UI",Meiryo,system-ui,sans-serif}
+main{width:min(1120px,94%);margin:auto;padding:25px 0 40px}
+header,.toolbar,.spread,.buttons,nav,.logo,.tools{display:flex;align-items:center;gap:12px}
+header,.spread{justify-content:space-between}
+header{margin-bottom:23px}
+.logo{gap:9px;color:var(--ice)}
+.logo svg{width:40px;height:36px}
+h1{font:italic 800 25px/1.2 Arial,sans-serif;color:var(--ink);margin:0;letter-spacing:-.5px}
+h1 b{display:inline-block;border-radius:5px;color:#102033;background:var(--ice);font:800 17px/1.5 Arial;padding:0 6px;vertical-align:2px;letter-spacing:0}
+.ver{font:600 12px/1.6 ui-monospace,monospace;color:var(--soft)}
+.subtitle{color:#d6e6ef;font-size:15px;font-weight:600;letter-spacing:1.5px;margin-left:7px;border-left:1px solid var(--line);padding-left:14px}
+nav{padding:4px;gap:3px;border-radius:11px;background:#08111b;border:1px solid var(--line)}
+button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);border-radius:8px;background:#152739;padding:8px 15px;font-weight:650;touch-action:manipulation}
+button:hover{background:#243e53;border-color:#658397}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+button[aria-pressed=true]{background:#1a3b52;border-color:var(--ice);color:var(--ice)}
+nav button{background:none;border-color:transparent;color:var(--soft);padding:8px 18px}
+nav button[aria-pressed=true]{color:#0d1a28;background:var(--ice)}
+#station{background:linear-gradient(118deg,#1d3447,#142636 72%);border-radius:16px;padding:22px 27px 20px;border:1px solid #375064}
+.over{font:700 11px/1.4 ui-monospace,monospace;letter-spacing:1.8px;color:var(--ice)}
+h2{font-size:24px;line-height:1.4;margin:6px 0;letter-spacing:.3px}
+#tone{color:var(--ice)}
+#name:after{content:" / ";color:#708ba0;font-weight:400}
+p{margin:0}
+#info{color:#cedee8;font-size:14px}
+#versus{border-color:#bc935f;background:#382f25;color:var(--amber);min-height:46px;min-width:132px}
+#versus:hover,#versus[aria-pressed=true]{color:#281b0a;background:var(--amber)}
+#seek{position:relative;margin:14px 0 13px;background:#0d1924;border:1px solid #2a4154;border-radius:9px;overflow:hidden;height:89px}
+#wave,#progress{position:absolute;inset:0;width:100%;height:100%}
+#progress{cursor:pointer;opacity:0;margin:0}
+#seek:focus-within{outline:3px solid var(--amber)}
+.time{font:500 14px/1.4 ui-monospace,Consolas,monospace;color:#c3d4df;letter-spacing:.5px}
+#current{font-size:16px;color:white}
+#play{background:var(--ice);color:#091f30;border:0;min-width:106px;padding:11px 20px;border-radius:24px}
+#play:hover{background:#b8e7ff}
+#reset{font-size:18px;padding:6px 12px;line-height:1.5}
+#loop{font-size:14px}
+.tools{gap:11px;color:var(--soft);font-size:13px}
+input{accent-color:var(--ice);cursor:pointer}
+#volume{width:120px}
+.layout{display:grid;grid-template-columns:35% 1fr;gap:31px;margin:25px 0 17px}
+.title{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:9px;margin-bottom:12px}
+h3{font-size:17px;letter-spacing:1px;margin:0;font-weight:600}
+.title small{font:600 12px/1.4 ui-monospace,monospace;letter-spacing:1px;color:var(--muted)}
+#parts,#amps{display:grid;gap:7px}
+#parts button,#amps button{text-align:left;display:flex;gap:11px;align-items:center;padding:9px 13px;font-size:15px;background:#132332}
+#parts button{border:1px solid #1b3041;min-height:45px}
+button .index{font:500 12px/1.5 ui-monospace,monospace;color:#99b0c0}
+#parts button[aria-pressed=true],#amps button[aria-pressed=true]{background:#1d3c54;border-color:#84cef5;color:white}
+#parts button:hover,#amps button:hover{background:#233b4d}
+#parts button[aria-pressed=true] .index,#amps button[aria-pressed=true] .index{color:var(--ice)}
+#parts button[aria-pressed=true]:after{content:"●";margin-left:auto;font-size:10px;color:var(--ice)}
+#amps{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#amps button{min-height:74px;padding:11px 13px}
+#amps b{display:block;font:700 17px/1.35 "Segoe UI",Arial,sans-serif;margin-bottom:3px}
+#amps .index{align-self:flex-start;margin-top:3px}
+#amps small{display:block;color:var(--soft);font-weight:500;font-size:13px;line-height:1.5}
+#amps button:first-child b{color:var(--amber)}
+#amps button:first-child[aria-pressed=true]{border-color:var(--amber);background:#362e24}
+#amps button em{font:600 10px/1.2 Arial,monospace;letter-spacing:.8px;color:var(--ice);margin-left:7px;vertical-align:2px}
+.tips{margin-top:15px;border-left:3px solid var(--ice);padding:4px 15px 5px;color:#cedde8;font-size:14px;line-height:1.8}
+.tips strong{color:var(--ice);font-size:13px}
+#source{font-size:12px;overflow-wrap:anywhere;color:var(--muted);margin-top:5px}
+footer{border-top:1px solid var(--line);padding:16px 0;font-size:13px;color:var(--soft)}
+summary{cursor:pointer;line-height:2;font-weight:600}
+details{margin-top:8px}
+details p{margin-top:8px}
+a{color:var(--ice)}
+#status{color:var(--amber);margin-top:7px}
+#status:empty{display:none}
+.select{display:none}
+@media(max-width:860px){
+ header{flex-wrap:wrap;margin-bottom:15px}main{padding-top:16px}
+ .layout{grid-template-columns:1fr;gap:14px;margin-top:15px}
+ #parts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #parts button{font-size:14px;gap:7px;padding:8px}
+ #seek+.spread{flex-wrap:wrap}
+ .tools{margin-left:auto}
+}
+@media(max-width:600px){
+ header,nav{justify-content:center}nav{width:100%}nav button{flex:1;font-size:14px;padding:8px 3px}
+ .logo{gap:8px}.logo svg{width:30px}.subtitle{font-size:13px;letter-spacing:1px;padding-left:9px;margin-left:0}
+ h1{font-size:21px}h1 b{font-size:15px}
+ #station{padding:15px 13px 12px}h2{font-size:18px;margin-top:4px}.over{font-size:10px}
+ #name{display:block;font-size:14px}#name:after{content:""}#tone{font-size:20px}
+ #info{font-size:12px}#versus{padding:8px;font-size:13px;min-width:83px;flex-shrink:0}
+ #seek{height:61px;margin:11px 0}
+ #play{font-size:14px;min-width:78px;padding:10px 12px}
+ #loop{padding:7px 8px;font-size:12px}#reset{padding:4px 9px}
+ .time,#current{font-size:12px;letter-spacing:0}.time{white-space:nowrap}
+ .toolbar,.buttons{gap:6px}.toolbar{justify-content:space-between;width:100%}
+ #seek+.spread{gap:9px}.tools{width:100%}#volume{flex:1;margin:0}
+ #parts{display:none}.choose .title{display:none}
+ .select{display:flex;gap:13px;align-items:center;color:var(--soft);font-size:13px}
+ select{background:var(--surface);font:inherit;font-size:16px;min-width:0;color:white;border-radius:8px;padding:10px;flex:1;border:1px solid #425869}
+ #amps{gap:7px}#amps .index{display:none}
+ #amps b{font-size:15px}#amps button{padding:10px;align-items:flex-start;min-height:65px}
+ #amps small{font-size:12px}#amps button em{margin-left:4px;font-size:9px}
+ h3{font-size:15px}
+}
+</style>
+<main>
+<header>
+<div class="logo"><svg viewBox="0 0 42 38" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M3 17v4M9 10v18M15 3v32M21 14v10M27 6v26M33 12v14M39 17v4"/></svg><h1>Amp<b>Scribe</b></h1><span class="ver">1.0.0</span><span class="subtitle">ギター試聴室</span></div>
+<nav aria-label="比較する内容"><button id="stock" aria-pressed="true">演奏とアンプ</button><button id="compare" aria-pressed="false">演奏補正の効果</button></nav>
+</header>
+<section id="station" aria-label="プレーヤー">
+<div class="spread">
+<div><div class="over">REAL GUITAR　/　<span id="type">DIRECT INPUT</span></div>
+<h2 aria-live="polite"><span id="name"></span><span id="tone"></span></h2>
+<p id="info">再生中に切り替えると、同じ位置から違いを聴けます。</p></div>
+<button id="versus" aria-pressed="false" aria-keyshortcuts="D">生音と比較</button>
+</div>
+<div id="seek"><canvas id="wave"></canvas><input id="progress" aria-label="再生位置" type="range" min="0" max="8.5" step=".01" value="0"></div>
+<div class="spread">
+<div class="toolbar">
+<div class="buttons"><button id="play">▶　再生</button><button id="reset" aria-label="先頭に戻る" title="先頭に戻る">↺</button><button id="loop" aria-pressed="true">ループ</button></div>
+<div class="time"><span id="current">0.0</span> / <span id="total">8.5</span> s</div>
+</div>
+<label class="tools">音量<input id="volume" type="range" min="0" max="100" value="80"></label>
+</div>
+<p id="status" role="alert"></p>
+</section>
+<div class="layout">
+<section class="choose">
+<div class="title"><h3 id="leftTitle">演奏を選ぶ</h3><small id="partsCount"></small></div>
+<div id="parts"></div>
+<label class="select"><span id="selectLabel">演奏</span><select id="select"></select></label>
+</section>
+<section>
+<div class="title"><h3 id="rightTitle">アンプを選ぶ</h3><small id="modelCount"></small></div>
+<div id="amps"></div>
+<div class="tips"><strong>聴きどころ</strong><p id="tip"></p><p id="source"></p></div>
+</section></div>
+<footer>
+<p>すべて実際に録音したギターを使用しています。「ブリッジミュートの刻み」は収録された単音の間隔を編集した例です。単音の余韻は「ブリッジミュートの単音」で聴けます。</p>
+<details><summary>比較方法、操作と録音のクレジット</summary>
+<p>「演奏とアンプ」は同じDIを全11機種に入力。「演奏補正の効果」は同じ演奏を使い、お手本の読込直後と演奏補正後を比較します。「マイク録音のコード」には同時録音した実機の音を使用しました。その他のお手本には Guitarix と CAPS の処理を使用しています。すべて試聴用の MP3 です。ステレオの広がりも聴けます。音量差を減らすため、フレーズごとに一定のゲインで音量をそろえました。波形は入力DIの位置を示します。</p>
+<p>再生中の音色変更は同じ位置から、演奏変更は先頭から始まります。スペースキーで再生と停止、D キーで生音またはお手本との切り替えができます。HTMLを保存し、Edge や Chrome などのブラウザーで開くとオフラインで再生できます。</p>
+<p>Guitar-TECHS (2025) — Hegel Emmanuel Pedroza Villalobos, Termeh Taheri, Wallace Abreu, Ryan Corey and Iran R. Roman. <a href="https://zenodo.org/records/14963133">Zenodo 14963133</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. 切り出し、レベル調整、フェード、必要に応じてリサンプリング、一部の並べ替え、アンプ処理、MP3変換を行いました。試聴音源は同じライセンスでご利用いただけます。原著者による推奨を示すものではありません。</p>
+</details>
+</footer>
+</main>
+<script>
+const catalog=/*CATALOG*/{};
+/*PLAYER*/
+</script>
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AmpScribe 1.0.0 ｜ 演奏を始める</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c1625;color:#ebf2f8;font:1rem/1.85 system-ui,sans-serif}
+main{max-width:60rem;margin:auto;padding:3rem clamp(1rem,4vw,3rem)}
+header{border-bottom:1px solid #344b64;margin-bottom:2rem}
+small,a,dt{color:#88d9ff}h1,h2{line-height:1.35}h1{font-size:clamp(1.8rem,6vw,2.65rem);margin:.3em 0}
+h2{margin:2em 0 .7em}strong{color:#ffdc96}img{display:block;max-width:100%;height:auto;border-radius:.65rem;margin:1.2rem auto}
+nav{display:flex;flex-wrap:wrap;gap:.5rem 1.6rem;margin:1rem 0}li{padding:.35em 0}dt{font-weight:bold}dd{margin:0}
+dl{display:grid;grid-template-columns:auto 1fr;gap:.65rem 1.5rem}footer{border-top:1px solid #344b64;margin-top:3rem;padding-top:1rem}
+@media(max-width:30rem){dl{display:block}dd{margin:0 0 1.1em}}@media print{*{color:#152033!important}body{background:#fff}img{max-width:75%}h2{break-after:avoid}nav{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header><small>inculia　 /　 Windows x64　 /　 VST3</small>
+<h1>AmpScribe 1.0.0</h1>
+<p>好きなギターの音をお手本にして、自分の弾き方に合うアンプの設定を作ります。</p>
+<nav aria-label="このページの目次"><a href="#first">最初の音</a><a href="#amps">11種類のアンプ</a><a href="#match">演奏で補正</a><a href="#fine">細かく調整</a></nav>
+</header>
+<h2 id="first">まず、ギターを鳴らしてみる</h2>
+<p>音量を下げ、楽器用入力につないだギターを DAW でモニターします。直録りのトラックに AmpScribe を挿し、強く弾いても入力が赤に張り付かないよう <strong>INPUT</strong> を調整します。原音が二重に聴こえたら、オーディオ機器のダイレクトモニターを確認してください。</p>
+<img src="../docs/assets/ai-start.png" alt="上にアンプの選択欄、左側に音源を開くボタン、中央に DRIVE と SPARKLE がある操作画面" width="960" height="630">
+<p>INPUT の鍵を閉じると、アンプを替えても入力の調整値が保たれます。音量を合わせたいときは OUTPUT、歪みの量を変えたいときは DRIVE を使います。</p>
+<h2 id="amps">アンプ名を押して選ぶ</h2>
+<dl>
+<dt>US Sparkle</dt><dd>弦のきらめきが残るクリーン。広いコードに。</dd>
+<dt>US Edge</dt><dd>ピックを深く当てると軽く歪むコンボ。強弱のあるフレーズに。</dd>
+<dt>Studio Clean</dt><dd>粒立ちがそろうクリーン。カッティングやジャズに。</dd>
+<dt>Brit Chime</dt><dd>高音に軽い歪み。アルペジオの弦を聴き分けたいときに。</dd>
+<dt>Tweed Drive</dt><dd>中域が太く、やわらかい歪み。ブルースの単音に。</dd>
+<dt>Brit Stack</dt><dd>輪郭が前に出るクランチ。ロックのリフに。</dd>
+<dt>Modern Gain</dt><dd>厚く歪ませても低音が締まる音。刻みをそろえたいときに。</dd>
+<dt>EndTone</dt><dd>広がりのある歪み。コードで支えるリズムギターに。</dd>
+<dt>Prism OD</dt><dd>上の弦が明るく鳴るオーバードライブ。歌うようなリードに。</dd>
+<dt>Iron Pulse</dt><dd>低音が素早く引く深い歪み。ブリッジミュートに。</dd>
+<dt>Fuzz Bloom</dt><dd>毛羽立ちのある歪みと長い余韻。太い単音に。</dd>
+</dl>
+<h2 id="match">気に入った録音に合わせる</h2>
+<ol>
+<li><strong>音源を開く</strong> で WAV、FLAC、MP3 のいずれかを開きます。ギターだけが聴こえ、弱い音と強い音が両方入った10〜30秒が目安です。</li>
+<li><strong>演奏で補正</strong> を押し、お手本に近いフレーズを約5秒弾きます。強さを変え、音を伸ばすところも入れます。</li>
+<li><strong>MATCH</strong> で音色補正の深さを変えます。お手本と自分の音は、聴こえる音量をそろえて比べましょう。</li>
+</ol>
+<p>解析は PC 内で完結します。録音にほかの楽器や残響が多く含まれると、その成分も推定に影響します。</p>
+<h2 id="fine">細かく調整して保存する</h2>
+<p><strong>ADVANCED</strong> を開くと14帯域の EQ を調整できます。点を上下にドラッグし、ダブルクリックでその点だけ元に戻せます。演奏補正後は「EQ のみ」と「EQ + AMP」を比較できます。</p>
+<img src="../docs/assets/ai-advanced.png" alt="ADVANCED の14帯域の補正カーブと演奏補正の切替" loading="lazy" width="960" height="630">
+<p>A の設定を A → B でコピーし、B で調整すると聴き比べられます。気に入った音は .ttai 形式で保存します。曲の保存時は選んでいる側の音色が残ります。</p>
+<footer>メーカー公式製品ではありません。製品名と商標はそれぞれの権利者に属します。</footer>
+</main>
+</body>
+</html>

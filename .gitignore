@@ -35,6 +35,24 @@ __pycache__/
 *.vstpreset
 *.ttlive
 *.ttai
+# Local training cache, learned coefficients and rendered comparisons
+Network.h
+*.npy
+*.npz
+*.onnx
+*.pt
+*.pth
+*.ckpt
+*.pkl
+*.joblib
+*.safetensors
+*.tflite
+*.h5
+*.AIFF
+*.aac
+*.mka
+*.webm
+**/lab/results/
 .env
 .env.*
 .DS_Store
