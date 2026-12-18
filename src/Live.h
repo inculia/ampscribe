@@ -21,6 +21,7 @@ struct Resonance {
  double run(double x){
   double y=k*x+z1;
   z1=u*y+z2;z2=v*y-k*x;
+  if(std::abs(z1)+std::abs(z2)<1e-30)z1=z2=0;
   return y;
  }
 };

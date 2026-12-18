@@ -136,6 +136,7 @@ int main(){
   assert(std::isfinite(l+r));
   printf("%d Hz OK, test peak %.3f\n",sr,peak);
  }
+ double seconds[2]{};
  for(int mode=0;mode<=1;mode++){
   Amp d;d.reset(48000,defaults);
   double check=0;float l,r;
@@ -147,5 +148,18 @@ int main(){
   }
   double elapsed=std::chrono::duration<double>(std::chrono::steady_clock::now()-t).count();
   printf("%s 10 s render CPU %.3f s checksum %.6f\n",mode?"tail":"signal",elapsed,check);
+  seconds[mode]=elapsed;
+  if(mode){
+   // A silent tail must not leave denormal filter states (slow on x86).
+   auto normal=[](double x){return std::fpclassify(x)!=FP_SUBNORMAL;};
+   for(auto& c:d.ch){
+    for(const Filter* f:{&c.clarity,&c.thump,&c.lowmid,&c.air,&c.shelf,&c.notch,&c.low,&c.focus,&c.edge,&c.cut,
+                         &c.extra,&c.hp,&c.bite,&c.inter,&c.bright,&c.mid,&c.body,&c.pres,&c.dc,&c.lp,&c.lp2,
+                         &c.res,&c.box,&c.cone,&c.smooth})assert(normal(f->x)&&normal(f->y));
+    assert(normal(c.touch.cabinet.z1)&&normal(c.touch.cabinet.z2));
+   }
+  }
  }
+ // Generous bound against timing noise. Denormals made the tail over 10x slower.
+ assert(seconds[1]<2*seconds[0]+.05);
 }

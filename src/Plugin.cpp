@@ -1,6 +1,17 @@
 #include "DistrhoPlugin.hpp"
 #include "Engine.h"
 #include <mutex>
+#if defined(__SSE__) || defined(_M_X64)
+#include <xmmintrin.h>
+#endif
+// Flush denormals to zero in the audio callback and restore the host's mode.
+struct NoDenormals {
+#if defined(__SSE__) || defined(_M_X64)
+ unsigned saved=_mm_getcsr();
+ NoDenormals(){_mm_setcsr(saved|0x8040);} // FTZ | DAZ
+ ~NoDenormals(){_mm_setcsr(saved);}
+#endif
+};
 START_NAMESPACE_DISTRHO
 class AmpScribe final: public Plugin {
  std::array<std::atomic<float>,N> params{};
@@ -52,6 +63,7 @@ public:
   dsp.reset(getSampleRate(),calibrated(readParams(),tuning),curve,family,tuning.trim);
  }
  void run(const float** in,float** out,uint32_t frames)override{
+  const NoDenormals guard;
   if(dsp.sr!=getSampleRate())activate();
   if(memory.exchange.read(curve,family,tuning,revision)){
    dsp.trace.change(curve);dsp.model(family);dsp.wetTrim(tuning.trim);

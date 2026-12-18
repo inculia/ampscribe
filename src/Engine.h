@@ -13,6 +13,8 @@ struct Filter {
  }
  double tick(double z){
   double o=b*z+x;x=c*z-a*o+y;y=d*z-h*o;
+  // Do not hold denormal states in the silent tail.
+  if(std::abs(x)+std::abs(y)<1e-30)x=y=0;
   return o;
  }
 };
