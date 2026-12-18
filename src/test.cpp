@@ -137,6 +137,23 @@ int main(){
   assert(std::isfinite(l+r));
   printf("%d Hz OK, test peak %.3f\n",sr,peak);
  }
+ // Output ceiling: unchanged below the knee, continuous, monotonic and bounded.
+ for(double v=0;v<=Amp::knee;v+=.001)assert(Amp::limit(v)==v&&Amp::limit(-v)==-v);
+ for(double v=Amp::knee,prev=Amp::knee;v<100;v*=1.001){
+  double y=Amp::limit(v);assert(y>=prev&&y<=Amp::ceiling&&Amp::limit(-v)==-y);prev=y;
+ }
+ {
+  // Worst case gain staging on every circuit stays under the ceiling.
+  for(int m=0;m<NP;m++){
+   Patch p=patches[m].values;p[Input]=24;p[Drive]=48;p[Output]=6;p[Room]=100;p[Width]=100;
+   Amp d;d.reset(48000,p,{},m);
+   for(int i=0;i<24000;i++){
+    if(i%64==0)d.prepare(p,64);
+    float x=float(sin(.0144*i)),l,r;d.tick(x,-x,l,r);
+    assert(std::abs(l)<=Amp::ceiling&&std::abs(r)<=Amp::ceiling);
+   }
+  }
+ }
  // A second reset must restore every delay line exactly (cleared in place).
  {
   Patch wide=defaults;wide[Width]=100;wide[Room]=100;
