@@ -109,6 +109,11 @@ struct Spread {
  unsigned at=0;
  double phase=0,lfo=0,step=0,rate=48000;
  Filter high;
+ // Clear in place. A temporary would put 64 KB on the audio thread stack.
+ void reset(double sr){
+  std::fill(mem,mem+mask+1,0.f);
+  at=0;phase=lfo=0;high=Filter{};setup(sr);
+ }
  void setup(double sr){
   rate=std::min(sr,384000.);high.set(sr,145,0,-1);
   step=6.28318530718*.43/sr;
@@ -143,7 +148,7 @@ struct Amp {
   trace.reset(rate,curve,settings[Match]);unmatched=0;
   sr=rate;room.reset(rate);live=settings[LiveMode];liveRamp=1/(.024*rate);
   for(auto& channel:ch)channel=Channel{};
-  spread=Spread{};spread.setup(sr);
+  spread.reset(sr);
   smooth=settings;on=1-settings[Bypass];ramp=1/(.005*sr);
   inputPeak=outputPeak=0;
   prepare(settings,1,true);

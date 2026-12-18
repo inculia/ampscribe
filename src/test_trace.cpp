@@ -130,7 +130,26 @@ void blindAnalysis(){
  e.publish(left.eq,7);assert(e.read(c,m,t,rev)&&c==left.eq&&m==7);
  assert(!e.read(c,m,t,rev));
 }
+// Highest steady-state gain of the matching EQ with every band at +6 dB.
+double eqPeak(double sr){
+ TraceEQ q;Curve c;c.fill(6);q.reset(sr,c,100);double top=0;
+ for(double f=40;f<sr*.49;f*=1.04){
+  for(auto& p:q.filters)for(auto& m:p.mem)m[0]=m[1]=0;
+  const int n=int(sr*.25);
+  for(int i=0;i<n;i++){
+   double a=std::sin(tau*f*i/sr),b=a;q.run(a,b);
+   if(i>n/2)top=std::max(top,std::abs(a));
+  }
+ }
+ return 20*std::log10(top);
+}
+void lowRateEQ(){
+ // Bands above the clamp frequency must not stack at very low rates.
+ const double reference=eqPeak(48000);
+ for(double sr:{8000.,11025.,16000.})assert(eqPeak(sr)<reference+.5);
+}
 int main(){
+ lowRateEQ();
  blindAnalysis();
  checkProfile();
  for(int sr:{32000,44100,48000,88200,96000,192000}){checkTake(sr);checkAnalysis(sr);}

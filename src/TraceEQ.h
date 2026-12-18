@@ -23,6 +23,8 @@ struct Pair {
 };
 struct TraceEQ {
  std::array<Pair,bands> filters{};
+ // Bands whose centre is above the clamp would stack at one frequency.
+ std::array<bool,bands> audible{};
  Curve current{},goal{};
  bool active=false;
  float amount=-1;
@@ -30,7 +32,7 @@ struct TraceEQ {
  void reset(double sr,const Curve& target={},float mix=0){
   rate=sr;amount=-1;goal=target;
   for(int i=0;i<bands;i++){
-   filters[i]=Pair{};filters[i].init(sr,center(i));
+   filters[i]=Pair{};filters[i].init(sr,center(i));audible[i]=center(i)<=.435*sr;
    current[i]=goal[i]*mix*.01f;
   }
   prepare(mix,1,true);
@@ -43,8 +45,9 @@ struct TraceEQ {
    float aim=goal[i]*mix*.01f,delta=aim-current[i];
    if(std::abs(delta)<.0001f)current[i]=aim;
    else {current[i]+=float(smoothing*delta);moving=true;}
-   active|=current[i]!=0;
-   filters[i].gain(current[i]);
+   const float db=audible[i]?current[i]:0.f;
+   active|=db!=0;
+   filters[i].gain(db);
   }
   if(!active)for(auto& f:filters)for(auto& channel:f.mem)channel[0]=channel[1]=0;
   amount=moving?-1:mix;

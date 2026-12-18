@@ -4,6 +4,7 @@
 #include <random>
 #include <chrono>
 #include <limits>
+#include <vector>
 // Make the Live controls independently testable, including by a native build.
 void checkLive(int sr){
  Amp classic,none,amp;
@@ -135,6 +136,20 @@ int main(){
   dsp.tick(std::numeric_limits<float>::quiet_NaN(),INFINITY,l,r);
   assert(std::isfinite(l+r));
   printf("%d Hz OK, test peak %.3f\n",sr,peak);
+ }
+ // A second reset must restore every delay line exactly (cleared in place).
+ {
+  Patch wide=defaults;wide[Width]=100;wide[Room]=100;
+  Amp d;std::vector<float> first;
+  for(int pass=0;pass<2;pass++){
+   d.reset(48000,wide);
+   for(int i=0;i<9600;i++){
+    if(i%64==0)d.prepare(wide,64);
+    float x=i<2400?float(.2*sin(.031*i)):0.f,l,r;d.tick(x,x,l,r);
+    if(!pass){first.push_back(l);first.push_back(r);}
+    else assert(first[2*i]==l&&first[2*i+1]==r);
+   }
+  }
  }
  double seconds[2]{};
  for(int mode=0;mode<=1;mode++){
