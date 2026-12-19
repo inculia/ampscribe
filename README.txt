@@ -1,4 +1,4 @@
-AmpScribe 1.0.0    /    inculia
+AmpScribe 1.0.1    /    inculia
 Windows x64 用 VST3 ギターアンプ
 
 ■ インストール

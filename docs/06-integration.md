@@ -29,7 +29,7 @@ AmpScribe は解析の完了後に回路と補正を切り替えます。演奏�
 
 | 製品 | DPF の識別子 | パラメーター数 | 状態キー | 基準画面 | テール |
 | --- | --- | ---: | --- | --- | ---: |
-| AmpScribe 1.0.0 | `TtA1` | 20 | trace | 960 × 630 | 250 ms |
+| AmpScribe 1.0.1 | `TtA1` | 20 | trace | 960 × 630 | 250 ms |
 
 表の4文字は `DISTRHO_PLUGIN_UNIQUE_ID` です。DPF はブランド ID `Tnbh` と合わせて VST3 のクラス ID を組み立てます。表示名は AmpScribe、メーカー表示は inculia です。ホストの識別を保つため URI `urn:tonebench:tonetraceai` と20項目の順序を維持しています。
 

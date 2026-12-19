@@ -33,7 +33,7 @@ public:
  const char* getLabel()const override{return "AmpScribe";}
  const char* getMaker()const override{return "inculia";}
  const char* getLicense()const override{return "ISC";}
- uint32_t getVersion()const override{return d_version(1,0,0);}
+ uint32_t getVersion()const override{return d_version(1,0,1);}
  void initState(uint32_t,State& state)override{
   state.key="trace";state.defaultValue="TA10000";
  }

@@ -1,6 +1,6 @@
 # AmpScribe
 
-**AmpScribe 1.0.0** は、ギターの録音からアンプの設定を読み取り、自分の弾き方に合わせて調整できる Windows x64 用 VST3 エフェクトです。ギターの直録りに挿すと、アンプ、キャビネット、部屋の響きまでをまとめてかけられます。
+**AmpScribe 1.0.1** は、ギターの録音からアンプの設定を読み取り、自分の弾き方に合わせて調整できる Windows x64 用 VST3 エフェクトです。ギターの直録りに挿すと、アンプ、キャビネット、部屋の響きまでをまとめてかけられます。
 
 ![AmpScribe の操作画面。中央に DRIVE と SPARKLE、下に ADVANCED](docs/assets/ai-start.png)
 
@@ -16,7 +16,7 @@
 
 ## Windows 用 ZIP からインストール
 
-ビルド済みの `AmpScribe-1.0.0-Win64.zip` を使う場合は展開し、`AmpScribe.vst3` フォルダー全体を `C:\Program Files\Common Files\VST3` にコピーします。DAW からプラグインを再スキャンしてください。GitHub の Source code は開発用のソース一式です。
+ビルド済みの `AmpScribe-1.0.1-Win64.zip` を使う場合は展開し、`AmpScribe.vst3` フォルダー全体を `C:\Program Files\Common Files\VST3` にコピーします。DAW からプラグインを再スキャンしてください。GitHub の Source code は開発用のソース一式です。
 
 ## ソースから作る
 
@@ -41,7 +41,7 @@ sh ./build.sh
 
 ## 配布用 ZIP の作成
 
-[リリース手順](docs/release.md)の環境を用意し、`RELEASE_TAG=v1.0.0 sh ./package.sh` を実行します。テスト、ビルドと説明書の生成後、`dist/release/` に Windows 版 ZIP と `.zip.sha256` を出力します。タグの作成やアップロードは行いません。
+[リリース手順](docs/release.md)の環境を用意し、`RELEASE_TAG=v1.0.1 sh ./package.sh` を実行します。テスト、ビルドと説明書の生成後、`dist/release/` に Windows 版 ZIP と `.zip.sha256` を出力します。タグの作成やアップロードは行いません。
 
 ## ライセンス
 

@@ -15,7 +15,7 @@ TOOLS = Path(__file__).resolve().parent
 DOCS = TOOLS.parent
 ROOT = DOCS.parent
 REPO = "https://github.com/inculia/ampscribe"
-BOOK = "AmpScribe-Guide-ja-1.0.0"
+BOOK = "AmpScribe-Guide-ja-1.0.1"
 ISSUE = "2026.12.15"
 CHAPTERS = sorted(DOCS.glob("[0-9][0-9]-*.md"))
 SECTIONS = ("演奏と設定", "技術仕様", "開発と検証")
@@ -112,7 +112,7 @@ def cover():
     <h1>演奏ガイドと技術仕様</h1>
     <p>録音からアンプの設定を読み取り、自分のギターに合わせる</p>
     <img class="hero" src="{asset('assets/ai-start.png')}" alt="AmpScribe の操作パネル">
-    <div class="versions"><div>AmpScribe <b>1.0.0</b></div>
+    <div class="versions"><div>AmpScribe <b>1.0.1</b></div>
     <div>ギターアンプ <b>11 回路</b></div></div>
     <div class="doors"><a href="#s11">演奏と設定　→</a>
     <a href="#s41">技術仕様　→</a><a href="#s71">開発と検証　→</a></div>

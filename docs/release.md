@@ -7,17 +7,17 @@
 GitHub が提供する `ubuntu-24.04` の x64 ランナーを使い、対象のタグをチェックアウトします。シェルの環境変数 `RELEASE_TAG` に `github.ref_name` の値を渡して、リポジトリ直下で `sh ./package.sh` を実行します。タグを直接シェルのコードに埋め込まないでください。手元で同じタグを指定する例です。
 
 ```sh
-RELEASE_TAG=v1.0.0 sh ./package.sh
+RELEASE_TAG=v1.0.1 sh ./package.sh
 python3 tools/package.py --check
-(cd dist/release && sha256sum -c AmpScribe-1.0.0-Win64.zip.sha256)
+(cd dist/release && sha256sum -c AmpScribe-1.0.1-Win64.zip.sha256)
 ```
 
 アップロード対象は次の2点だけです。毎回クリーンなチェックアウトを使います。
 
 | 成果物 | 内容 |
 | --- | --- |
-| `dist/release/AmpScribe-1.0.0-Win64.zip` | VST3 フォルダー、使い方、変更履歴、日本語 HTML・PDF、LICENSE、第三者の表示 |
-| `dist/release/AmpScribe-1.0.0-Win64.zip.sha256` | ZIP 全体の SHA-256 とファイル名 |
+| `dist/release/AmpScribe-1.0.1-Win64.zip` | VST3 フォルダー、使い方、変更履歴、日本語 HTML・PDF、LICENSE、第三者の表示 |
+| `dist/release/AmpScribe-1.0.1-Win64.zip.sha256` | ZIP 全体の SHA-256 とファイル名 |
 
 - [配布用の係数](../src/Network.h)は Git に含まれます。学習、録音の取得、個人のファイル、専用のシークレットはビルドに不要です。研究用に再生成した `src/build/Network.h` は参照しません。
 - タグを指定した GitHub ホストの Linux x64 環境に限り、`package.sh` が不足する Pandoc と日本語フォントを apt で準備し、[固定したパッケージ](../tools/release-linux.txt)をハッシュで照合して `build/release-tools` に入れます。Python 3.12 と pip、g++、GNU Make を想定しています。ブラウザーはランナー上の Chrome または Chromium を使い、見つからない場合は Playwright から Chromium を取得します。
@@ -52,7 +52,7 @@ Chromium が既にあれば最後のインストールを省けます。`CHROMIU
 Windows PowerShell でダウンロード内容を確認する場合は、次の表示値を添付の `.sha256` と照合します。
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath .\AmpScribe-1.0.0-Win64.zip
+Get-FileHash -Algorithm SHA256 -LiteralPath .\AmpScribe-1.0.1-Win64.zip
 ```
 
 ハッシュは実際に配布する ZIP に対して計算してください。Windows モジュールと対応する Chromium の PDF の日時には、版の基準日または `SOURCE_DATE_EPOCH` を使います。係数を固定してもブラウザー、フォントやコンパイラーの違いで ZIP の値が異なる場合があります。SHA-256 はファイルの完全性を確認するための値です。発行元を保証する電子署名とは役割が異なります。署名する場合は、署名後のモジュールを使って ZIP とチェックサムを作り直してください。
