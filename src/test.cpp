@@ -4,6 +4,7 @@
 #include <random>
 #include <chrono>
 #include <limits>
+#include <vector>
 // Make the Live controls independently testable, including by a native build.
 void checkLive(int sr){
  Amp classic,none,amp;
@@ -136,6 +137,38 @@ int main(){
   assert(std::isfinite(l+r));
   printf("%d Hz OK, test peak %.3f\n",sr,peak);
  }
+ // Output ceiling: unchanged below the knee, continuous, monotonic and bounded.
+ for(double v=0;v<=Amp::knee;v+=.001)assert(Amp::limit(v)==v&&Amp::limit(-v)==-v);
+ for(double v=Amp::knee,prev=Amp::knee;v<100;v*=1.001){
+  double y=Amp::limit(v);assert(y>=prev&&y<=Amp::ceiling&&Amp::limit(-v)==-y);prev=y;
+ }
+ {
+  // Worst case gain staging on every circuit stays under the ceiling.
+  for(int m=0;m<NP;m++){
+   Patch p=patches[m].values;p[Input]=24;p[Drive]=48;p[Output]=6;p[Room]=100;p[Width]=100;
+   Amp d;d.reset(48000,p,{},m);
+   for(int i=0;i<24000;i++){
+    if(i%64==0)d.prepare(p,64);
+    float x=float(sin(.0144*i)),l,r;d.tick(x,-x,l,r);
+    assert(std::abs(l)<=Amp::ceiling&&std::abs(r)<=Amp::ceiling);
+   }
+  }
+ }
+ // A second reset must restore every delay line exactly (cleared in place).
+ {
+  Patch wide=defaults;wide[Width]=100;wide[Room]=100;
+  Amp d;std::vector<float> first;
+  for(int pass=0;pass<2;pass++){
+   d.reset(48000,wide);
+   for(int i=0;i<9600;i++){
+    if(i%64==0)d.prepare(wide,64);
+    float x=i<2400?float(.2*sin(.031*i)):0.f,l,r;d.tick(x,x,l,r);
+    if(!pass){first.push_back(l);first.push_back(r);}
+    else assert(first[2*i]==l&&first[2*i+1]==r);
+   }
+  }
+ }
+ double seconds[2]{};
  for(int mode=0;mode<=1;mode++){
   Amp d;d.reset(48000,defaults);
   double check=0;float l,r;
@@ -147,5 +180,18 @@ int main(){
   }
   double elapsed=std::chrono::duration<double>(std::chrono::steady_clock::now()-t).count();
   printf("%s 10 s render CPU %.3f s checksum %.6f\n",mode?"tail":"signal",elapsed,check);
+  seconds[mode]=elapsed;
+  if(mode){
+   // A silent tail must not leave denormal filter states (slow on x86).
+   auto normal=[](double x){return std::fpclassify(x)!=FP_SUBNORMAL;};
+   for(auto& c:d.ch){
+    for(const Filter* f:{&c.clarity,&c.thump,&c.lowmid,&c.air,&c.shelf,&c.notch,&c.low,&c.focus,&c.edge,&c.cut,
+                         &c.extra,&c.hp,&c.bite,&c.inter,&c.bright,&c.mid,&c.body,&c.pres,&c.dc,&c.lp,&c.lp2,
+                         &c.res,&c.box,&c.cone,&c.smooth})assert(normal(f->x)&&normal(f->y));
+    assert(normal(c.touch.cabinet.z1)&&normal(c.touch.cabinet.z2));
+   }
+  }
  }
+ // Generous bound against timing noise. Denormals made the tail over 10x slower.
+ assert(seconds[1]<2*seconds[0]+.05);
 }

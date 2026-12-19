@@ -17,3 +17,17 @@
 
 - 配布元が署名していない VST3 を、出どころの分からない場所から入手した場合の問題
 - DAW やオーディオドライバー側の不具合
+
+## 同梱ライブラリの更新確認
+
+`src/vendor/` の dr_libs（WAV、FLAC、MP3 の読み込み）は、外部から受け取った音声ファイルを解析します。ソースに直接含めているため、Dependabot の通知は届きません。リリースの前に [mackron/dr_libs](https://github.com/mackron/dr_libs) の更新履歴を確認し、修正が出ていれば取り込んでください。
+
+| ファイル | 同梱している版 |
+| --- | --- |
+| `src/vendor/dr_wav.h` | 0.14.7 |
+| `src/vendor/dr_flac.h` | 0.13.5 |
+| `src/vendor/dr_mp3.h` | 0.7.5 |
+
+更新したら、この表と `licenses/dr_libs.txt` を合わせて直し、`sh ./test.sh` を実行します。
+
+GitHub Actions のアクションはコミット SHA で固定し、版はコメントに残しています。更新は Dependabot の PR で行います。

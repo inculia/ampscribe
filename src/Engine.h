@@ -13,6 +13,8 @@ struct Filter {
  }
  double tick(double z){
   double o=b*z+x;x=c*z-a*o+y;y=d*z-h*o;
+  // Do not hold denormal states in the silent tail.
+  if(std::abs(x)+std::abs(y)<1e-30)x=y=0;
   return o;
  }
 };
@@ -107,6 +109,11 @@ struct Spread {
  unsigned at=0;
  double phase=0,lfo=0,step=0,rate=48000;
  Filter high;
+ // Clear in place. A temporary would put 64 KB on the audio thread stack.
+ void reset(double sr){
+  std::fill(mem,mem+mask+1,0.f);
+  at=0;phase=lfo=0;high=Filter{};setup(sr);
+ }
  void setup(double sr){
   rate=std::min(sr,384000.);high.set(sr,145,0,-1);
   step=6.28318530718*.43/sr;
@@ -141,7 +148,7 @@ struct Amp {
   trace.reset(rate,curve,settings[Match]);unmatched=0;
   sr=rate;room.reset(rate);live=settings[LiveMode];liveRamp=1/(.024*rate);
   for(auto& channel:ch)channel=Channel{};
-  spread=Spread{};spread.setup(sr);
+  spread.reset(sr);
   smooth=settings;on=1-settings[Bypass];ramp=1/(.005*sr);
   inputPeak=outputPeak=0;
   prepare(settings,1,true);
@@ -168,6 +175,15 @@ struct Amp {
   double a=fabs(v);
   return a<.82?v:copysign(.82+.165*tanh((a-.82)/.165),v);
  }
+ // Output ceiling after protect(). Linear up to 0.70 (-3.1 dBFS), then
+ // approaches 0.84 (-1.5 dBFS) to leave headroom for inter-sample peaks.
+ // Zero latency, so the true peak is lowered but not guaranteed.
+ // protect() alone still shapes the training data in examples.cpp.
+ static constexpr double knee=.70,ceiling=.84;
+ static double limit(double v){
+  double a=fabs(v);
+  return a<=knee?v:copysign(knee+(ceiling-knee)*tanh((a-knee)/(ceiling-knee)),v);
+ }
  void tick(float l,float r,float& left,float& right){
   if(!std::isfinite(l))l=0;if(!std::isfinite(r))r=0;
   live=std::clamp(live+(smooth[LiveMode]>.5?liveRamp:-liveRamp),0.,1.);
@@ -183,8 +199,8 @@ struct Amp {
   side+=stereo*send*amount;
   a+=send*reflections;b+=send*reflections;
   double mix=ch[0].mix,level=ch[0].level;
-  double L=protect(level*((1-mix)*l+mix*normalize*(a+side)));
-  double R=protect(level*((1-mix)*r+mix*normalize*(b-side)));
+  double L=limit(protect(level*((1-mix)*l+mix*normalize*(a+side))));
+  double R=limit(protect(level*((1-mix)*r+mix*normalize*(b-side))));
   on=std::clamp(on+(smooth[Bypass]>.5?-ramp:ramp),0.,1.);
   left=float(l+(L-l)*on);right=float(r+(R-r)*on);
   inputPeak=std::max(inputPeak,float(ch[0].gain*std::max(fabs(l),fabs(r))));
