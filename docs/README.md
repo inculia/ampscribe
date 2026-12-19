@@ -1,4 +1,4 @@
-# AmpScribe 1.0.0　演奏ガイドと技術仕様
+# AmpScribe 1.0.1　演奏ガイドと技術仕様
 
 使い始めは[最初の音](01-playing.md)、録音に近づけるときは[演奏で補正](02-reference.md)、問題が起きたら[設定とトラブル対処](03-controls.md)からご覧ください。短い案内は [README.txt](../README.txt) と [演奏用 HTML](../src/Guide.html) にもあります。
 
@@ -33,6 +33,6 @@ python3 -m playwright install chromium
 python3 docs/tools/build.py --pdf
 ```
 
-`build/docs/AmpScribe-Guide-ja-1.0.0.html` と `build/docs/pdf/AmpScribe-Guide-ja-1.0.0.pdf` に生成します。`--browser` で Chromium の実行ファイルを指定できます。HTML は図とスクリーンショットを埋め込んでおり、本文はオフラインで読めます。出典とソースのリンクを開くときは通信します。
+`build/docs/AmpScribe-Guide-ja-1.0.1.html` と `build/docs/pdf/AmpScribe-Guide-ja-1.0.1.pdf` に生成します。`--browser` で Chromium の実行ファイルを指定できます。HTML は図とスクリーンショットを埋め込んでおり、本文はオフラインで読めます。出典とソースのリンクを開くときは通信します。
 
 信号経路や EQ の図を更新する場合は `python3 docs/tools/figures.py` で DSP を測り直してください。回路の詳細な測定と試聴は [AmpScribe Lab](../src/lab/README.md)、Windows 向けの準備は [ビルド手順](../src/BUILD.md) を参照してください。
